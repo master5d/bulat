@@ -7,7 +7,7 @@ import stat
 import pytest
 import yaml
 
-from test_delivery import ROOT, _install, install_dir, needs_sh
+from test_delivery import ROOT, _install, install_dir, needs_install_sh
 
 DEMO_GLOBAL_ARGS = ["--env-file", "demo.env", "-f", "compose.demo.yaml", "-p", "bulat-demo"]
 DEMO_COMPOSE = shlex.join(["docker", "compose", *DEMO_GLOBAL_ARGS])
@@ -116,7 +116,7 @@ def assert_pair_update(calls, *, expect_reset):
         ]
 
 
-@needs_sh
+@needs_install_sh
 def test_installer_clears_inherited_compose_settings(install_dir, tmp_path):
     env_log = tmp_path / "compose-env.log"
     result, calls = _install(
@@ -130,7 +130,7 @@ def test_installer_clears_inherited_compose_settings(install_dir, tmp_path):
     assert env_log.read_text().splitlines() == ["unset|unset|unset|unset"] * len(calls)
 
 
-@needs_sh
+@needs_install_sh
 def test_demo_install_and_update(install_dir):
     work, _, log = install_dir
     first, calls = _install(install_dir, "--empty", "--demo", REAL_SHOP="1")
@@ -157,7 +157,7 @@ def test_demo_install_and_update(install_dir):
     assert all(value not in update.stdout + update.stderr + log.read_text() for value in (db, password, pin))
 
 
-@needs_sh
+@needs_install_sh
 def test_redirected_install_only_prints_credential_location(install_dir):
     result, _ = _install(install_dir, "--empty", "--demo")
     assert result.returncode == 0
@@ -166,7 +166,7 @@ def test_redirected_install_only_prints_credential_location(install_dir):
     assert all(label in result.stdout for label in (str(install_dir[0] / "demo.env"), "BULAT_DEMO_PASSWORD", "BULAT_DEMO_PIN"))
 
 
-@needs_sh
+@needs_install_sh
 def test_real_shop_refuses_bootstrap_without_empty(install_dir):
     result, calls = _install(install_dir, "--demo", REAL_SHOP="1")
     assert result.returncode == 1
@@ -177,7 +177,7 @@ def test_real_shop_refuses_bootstrap_without_empty(install_dir):
     assert not (install_dir[0] / "demo.env").exists()
 
 
-@needs_sh
+@needs_install_sh
 @pytest.mark.parametrize(("env", "error"), [
     ({"DEMO_UP_RC": "1"}, "demo_start_failed"),
     ({"RESET_RC": "1"}, "demo_start_failed"),

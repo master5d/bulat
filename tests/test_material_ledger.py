@@ -1,5 +1,6 @@
 """Тесты учёта материала по заказу: модель, миграция, сервис, API, конкурентность, роли и журнал (план 51)."""
 
+import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from datetime import date, datetime, timezone
@@ -870,6 +871,7 @@ def test_order_material_single_snapshot_and_empty_lines(client, session, pg_serv
             reader.commit()
 
 
+@pytest.mark.skipif(os.name != "posix", reason="встроенный Windows PostgreSQL не поддерживает America/New_York")
 def test_order_material_preserves_sql_order_across_dst_overlap(pg_server):
     # При переводе часов назад 2026-11-01 в America/New_York 01:50-04:00 (05:50Z) на 20 мин раньше 01:10-05:00 (06:10Z).
     # Старший UUID дан более раннему движению, чтобы tie-breaker по id не скрыл ошибку сортировки.

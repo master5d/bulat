@@ -17,6 +17,9 @@ PINNED = {"node:22.23.4-bookworm-slim", "ghcr.io/astral-sh/uv:0.11", "python:3.1
           "bulat:local"}
 SH = shutil.which("sh")
 needs_sh = pytest.mark.skipif(SH is None, reason="нет sh в PATH")
+needs_install_sh = pytest.mark.skipif(
+    SH is None or os.name != "posix", reason="install.sh требует POSIX sh и Unix-права",
+)
 
 
 def _compose():
@@ -206,7 +209,7 @@ def _password(work):
                 if line.startswith("POSTGRES_PASSWORD="))
 
 
-@needs_sh
+@needs_install_sh
 def test_install_first_run_creates_env_once(install_dir):
     result, calls = _install(install_dir)
     assert result.returncode == 0, result.stderr
@@ -220,7 +223,7 @@ def test_install_first_run_creates_env_once(install_dir):
     assert up < bootstrap < calls.index("docker compose up -d agents")
 
 
-@needs_sh
+@needs_install_sh
 def test_install_second_run_keeps_env(install_dir):
     _install(install_dir)
     first = (install_dir[0] / ".env").read_bytes()
@@ -229,7 +232,7 @@ def test_install_second_run_keeps_env(install_dir):
     assert (install_dir[0] / ".env").read_bytes() == first
 
 
-@needs_sh
+@needs_install_sh
 def test_install_upgrade_backs_up_before_up(install_dir):
     result, calls = _install(install_dir, FAKE_PGDATA="0")
     assert result.returncode == 0, result.stderr
@@ -242,7 +245,7 @@ def test_install_upgrade_backs_up_before_up(install_dir):
     assert "docker compose build" not in calls
 
 
-@needs_sh
+@needs_install_sh
 def test_install_output_has_no_secret(install_dir):
     result, _ = _install(install_dir)
     password = _password(install_dir[0])
@@ -250,7 +253,7 @@ def test_install_output_has_no_secret(install_dir):
     assert "--password-stdin" in result.stdout
 
 
-@needs_sh
+@needs_install_sh
 def test_install_empty_passes_flag_to_bootstrap(install_dir):
     result, calls = _install(install_dir, "--empty")
     assert result.returncode == 0, result.stderr
@@ -258,7 +261,7 @@ def test_install_empty_passes_flag_to_bootstrap(install_dir):
             "--agent-token-out /run/bulat/agent/dispatcher.token --empty") in calls
 
 
-@needs_sh
+@needs_install_sh
 def test_install_default_has_no_empty_flag(install_dir):
     result, calls = _install(install_dir)
     assert result.returncode == 0, result.stderr
@@ -269,7 +272,7 @@ def test_install_default_has_no_empty_flag(install_dir):
     assert "bulat users passwd --login owner --password-stdin" in result.stdout
 
 
-@needs_sh
+@needs_install_sh
 def test_install_empty_output_explains_owner_creation_without_secret(install_dir):
     result, _ = _install(install_dir, "--empty")
     assert result.returncode == 0, result.stderr
@@ -282,7 +285,7 @@ def test_install_empty_output_explains_owner_creation_without_secret(install_dir
     assert "docker compose run --rm backup bulat backup run --dir /backups" in result.stdout
 
 
-@needs_sh
+@needs_install_sh
 def test_install_unknown_argument_rc2(install_dir):
     result, calls = _install(install_dir, "--bogus")
     assert result.returncode == 2
@@ -291,7 +294,7 @@ def test_install_unknown_argument_rc2(install_dir):
     assert not (install_dir[0] / ".env").exists()
 
 
-@needs_sh
+@needs_install_sh
 def test_install_unsupported_os_rc2(install_dir):
     work, bin_dir, log = install_dir
     (bin_dir / "docker").unlink()
