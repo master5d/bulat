@@ -58,27 +58,27 @@ def seed_step(s: Session) -> dict[str, int]:
 
 
 def generate_demo_step(out: Path) -> Path:
-    """Генерирует вымышленную STEP-сборку из 6 деталей (требует dev-зависимость cadquery)."""
-    import cadquery as cq
+    """Генерирует вымышленную STEP-сборку из 6 деталей."""
+    from bulat.demo.step_geometry import Assembly, box, extrude
 
     out.parent.mkdir(parents=True, exist_ok=True)
     a1_pts = [(0.0, 0.0), (75.0, 0.0), (75.0, 6.0), (6.0, 6.0), (6.0, 75.0), (0.0, 75.0)]
-    a1 = cq.Workplane("XY").polyline(a1_pts).close().extrude(1200.0)
+    a1 = extrude(a1_pts, 1200.0)
     a2_pts = [(0.0, 0.0), (63.0, 0.0), (63.0, 5.0), (5.0, 5.0), (5.0, 63.0), (0.0, 63.0)]
-    a2 = cq.Workplane("XY").polyline(a2_pts).close().extrude(900.0)
+    a2 = extrude(a2_pts, 900.0)
     u_pts = [(0.0, 0.0), (120.0, 0.0), (120.0, 52.0), (115.0, 52.0), (115.0, 5.0), (5.0, 5.0), (5.0, 52.0), (0.0, 52.0)]
-    u1 = cq.Workplane("XY").polyline(u_pts).close().extrude(1500.0)
-    p1 = cq.Workplane("XY").box(300.0, 200.0, 10.0)
-    p2 = cq.Workplane("XY").box(250.0, 180.0, 12.0)
-    p3 = cq.Workplane("XY").box(400.0, 150.0, 8.0)
+    u1 = extrude(u_pts, 1500.0)
+    p1 = box(300.0, 200.0, 10.0)
+    p2 = box(250.0, 180.0, 12.0)
+    p3 = box(400.0, 150.0, 8.0)
 
-    asm = cq.Assembly(name="Рама_площадки_демо")
-    asm.add(a1, name="Уголок 75x75x6 С255 ГОСТ 8509-93", loc=cq.Location((0.0, 0.0, 0.0)))
-    asm.add(a2, name="Уголок 63x63x5 ГОСТ 8509-93", loc=cq.Location((200.0, 0.0, 0.0)))
-    asm.add(u1, name="Швеллер 12П С245", loc=cq.Location((400.0, 0.0, 0.0)))
-    asm.add(p1, name="Лист 10 С345", loc=cq.Location((0.0, 300.0, 0.0)))
-    asm.add(p2, name="Косынка 12", loc=cq.Location((400.0, 300.0, 0.0)))
-    asm.add(p3, name="Пластина 8", loc=cq.Location((800.0, 300.0, 0.0)))
+    asm = Assembly(name="Рама_площадки_демо")
+    asm.add(a1, name="Уголок 75x75x6 С255 ГОСТ 8509-93", offset=(0.0, 0.0, 0.0))
+    asm.add(a2, name="Уголок 63x63x5 ГОСТ 8509-93", offset=(200.0, 0.0, 0.0))
+    asm.add(u1, name="Швеллер 12П С245", offset=(400.0, 0.0, 0.0))
+    asm.add(p1, name="Лист 10 С345", offset=(0.0, 300.0, 0.0))
+    asm.add(p2, name="Косынка 12", offset=(400.0, 300.0, 0.0))
+    asm.add(p3, name="Пластина 8", offset=(800.0, 300.0, 0.0))
     asm.export(str(out))
     return out
 

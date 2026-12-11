@@ -31,7 +31,6 @@ bulat = "bulat.cli:main"
 
 [dependency-groups]
 dev = [
-    "cadquery>=2.8.0",
     "httpx2>=2.16.0",
     "pgserver==0.1.4",
     "pytest>=9.2.0",

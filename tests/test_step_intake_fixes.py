@@ -8,9 +8,9 @@ import tempfile
 from pathlib import Path
 from time import monotonic
 
-import cadquery as cq
 import pytest
 
+from bulat.demo.step_geometry import Assembly, box, write_step
 from bulat.errors import ProjectFileInvalid
 from bulat.intake import step_read
 from bulat.intake.flags import intake_flags
@@ -33,7 +33,7 @@ _MM_UNIT = "SI_UNIT(.MILLI.,.METRE.)"
 
 def _box_file(tmp_path: Path, name: str, size: tuple[float, float, float], unit_text: str | None = None) -> bytes:
     path = tmp_path / name
-    cq.Workplane("XY").box(*size).val().exportStep(str(path))
+    write_step(box(*size), path)
     text = path.read_text(encoding="utf-8")
     if unit_text is not None:
         assert _MM_UNIT in text
@@ -177,10 +177,10 @@ def test_api_step_failures_are_422(client, inquiry, monkeypatch, step_plate):  #
 # п. 7
 def test_prototype_volume_is_computed_once(monkeypatch, tmp_path):
     path = tmp_path / "fifty.step"
-    wp = cq.Workplane("XY").box(100.0, 50.0, 10.0)
-    asm = cq.Assembly(name="Сборка")
+    wp = box(100.0, 50.0, 10.0)
+    asm = Assembly(name="Сборка")
     for idx in range(50):
-        asm.add(wp, name=f"Лист 10 №{idx}", loc=cq.Location((idx * 120.0, 0.0, 0.0)))
+        asm.add(wp, name=f"Лист 10 №{idx}", offset=(idx * 120.0, 0.0, 0.0))
     asm.export(str(path))
     calls = 0
     original = step_read._shape_volume

@@ -1,4 +1,4 @@
-"""Генератор вымышленных STEP-фикстур на CadQuery для тестов и демо."""
+"""Генератор вымышленных STEP-фикстур на OCP для тестов и демо."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-import cadquery as cq
+from bulat.demo.step_geometry import Assembly, box, drilled_plate, extrude, polygon_face, write_step
 
 _LENGTH_UNIT_RE = re.compile(
     r"(#(\d+))\s*=\s*\(\s*LENGTH_UNIT\(\)\s*NAMED_UNIT\(\*\)\s*SI_UNIT\(\.MILLI\.,\.METRE\.\)\s*\);"
@@ -30,8 +30,8 @@ def plate(out_dir: Path) -> StepFixture:
     """Лист 100×200×10 мм, аналитический объём 200 000 мм³."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "plate.step"
-    solid = cq.Workplane("XY").box(200.0, 100.0, 10.0)
-    solid.val().exportStep(str(path))
+    solid = box(200.0, 100.0, 10.0)
+    write_step(solid, path)
     return StepFixture(path=path, volumes_mm3=(200_000.0,), names=())
 
 
@@ -40,8 +40,8 @@ def angle(out_dir: Path) -> StepFixture:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "angle.step"
     pts = [(0.0, 0.0), (75.0, 0.0), (75.0, 6.0), (6.0, 6.0), (6.0, 75.0), (0.0, 75.0)]
-    solid = cq.Workplane("XY").polyline(pts).close().extrude(3000.0)
-    solid.val().exportStep(str(path))
+    solid = extrude(pts, 3000.0)
+    write_step(solid, path)
     return StepFixture(path=path, volumes_mm3=(2_592_000.0,), names=())
 
 
@@ -49,16 +49,9 @@ def plate_with_holes(out_dir: Path) -> StepFixture:
     """Лист 300×300×12 мм с 4 отверстиями Ø20 мм, аналитический объём 1 064 920.36 мм³."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "plate_with_holes.step"
-    solid = (
-        cq.Workplane("XY")
-        .box(300.0, 300.0, 12.0)
-        .faces(">Z")
-        .workplane()
-        .rect(180.0, 180.0, forConstruction=True)
-        .vertices()
-        .hole(20.0)
-    )
-    solid.val().exportStep(str(path))
+    centers = [(-90.0, -90.0), (-90.0, 90.0), (90.0, -90.0), (90.0, 90.0)]
+    solid = drilled_plate(300.0, 300.0, 12.0, centers, 10.0)
+    write_step(solid, path)
     expected_vol = 300.0 * 300.0 * 12.0 - 4.0 * math.pi * (10.0**2) * 12.0
     return StepFixture(path=path, volumes_mm3=(expected_vol,), names=())
 
@@ -69,16 +62,16 @@ def named_assembly(out_dir: Path) -> StepFixture:
     path = out_dir / "named_assembly.step"
 
     pts = [(0.0, 0.0), (75.0, 0.0), (75.0, 6.0), (6.0, 6.0), (6.0, 75.0), (0.0, 75.0)]
-    angle_wp = cq.Workplane("XY").polyline(pts).close().extrude(1000.0)
-    plate_wp = cq.Workplane("XY").box(200.0, 100.0, 12.0)
+    angle_wp = extrude(pts, 1000.0)
+    plate_wp = box(200.0, 100.0, 12.0)
 
-    sub = cq.Assembly(name="Узел")
+    sub = Assembly(name="Узел")
     sub.add(angle_wp, name="Уголок 75x75x6 С255")
 
-    root = cq.Assembly(name="Рама")
-    root.add(sub, name="Узел_1", loc=cq.Location((0.0, 0.0, 0.0)))
-    root.add(sub, name="Узел_2", loc=cq.Location((500.0, 0.0, 0.0)))
-    root.add(plate_wp, name="Лист 12 С345", loc=cq.Location((0.0, 300.0, 0.0)))
+    root = Assembly(name="Рама")
+    root.add(sub, name="Узел_1", offset=(0.0, 0.0, 0.0))
+    root.add(sub, name="Узел_2", offset=(500.0, 0.0, 0.0))
+    root.add(plate_wp, name="Лист 12 С345", offset=(0.0, 300.0, 0.0))
     root.export(str(path))
 
     angle_vol = 864.0 * 1000.0
@@ -94,11 +87,11 @@ def big(out_dir: Path, n: int = 500) -> StepFixture:
     """Сборка из n одинаковых пластин для проверки масштаба и бюджета времени."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"big_{n}.step"
-    box_wp = cq.Workplane("XY").box(100.0, 50.0, 10.0)
-    asm = cq.Assembly(name="Большая_сборка")
+    box_wp = box(100.0, 50.0, 10.0)
+    asm = Assembly(name="Большая_сборка")
     for idx in range(n):
         row, col = divmod(idx, 25)
-        asm.add(box_wp, name=f"Лист 10 С245 №{idx}", loc=cq.Location((col * 120.0, row * 70.0, 0.0)))
+        asm.add(box_wp, name=f"Лист 10 С245 №{idx}", offset=(col * 120.0, row * 70.0, 0.0))
     asm.export(str(path))
     vol = 100.0 * 50.0 * 10.0
     return StepFixture(
@@ -112,7 +105,7 @@ def inches_file(out_dir: Path) -> StepFixture:
     """Брусок 10×2×1 дюйм (254×50.8×25.4 мм) в единицах INCH."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "inches.step"
-    cq.Workplane("XY").box(10.0, 2.0, 1.0).val().exportStep(str(path))
+    write_step(box(10.0, 2.0, 1.0), path)
 
     text = path.read_text(encoding="utf-8")
     match = _LENGTH_UNIT_RE.search(text)
@@ -137,8 +130,8 @@ def raw_utf8_names(out_dir: Path) -> StepFixture:
     """STEP с именами деталей, записанными как сырые байты UTF-8 (не \\X2\\)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "raw_utf8_names.step"
-    asm = cq.Assembly(name="Сборка")
-    asm.add(cq.Workplane("XY").box(100.0, 50.0, 10.0), name="Уголок 75x75x6 С255")
+    asm = Assembly(name="Сборка")
+    asm.add(box(100.0, 50.0, 10.0), name="Уголок 75x75x6 С255")
     asm.export(str(path))
     vol = 100.0 * 50.0 * 10.0
     return StepFixture(path=path, volumes_mm3=(vol,), names=("Уголок 75x75x6 С255",))
@@ -148,8 +141,8 @@ def open_shell(out_dir: Path) -> StepFixture:
     """Незамкнутая грань/оболочка без объёма (для проверки skipped_no_volume)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "open_shell.step"
-    face = cq.Workplane("XY").rect(100.0, 200.0).extrude(10.0).faces(">Z").val()
-    face.exportStep(str(path))
+    face = polygon_face([(-50.0, -100.0), (50.0, -100.0), (50.0, 100.0), (-50.0, 100.0)], z=10.0)
+    write_step(face, path)
     return StepFixture(path=path, volumes_mm3=(), names=())
 
 
@@ -157,7 +150,7 @@ def huge_model(out_dir: Path) -> StepFixture:
     """Тело с габаритом 600 м (> 500 м), чтобы проверить отказ step_units_implausible."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "huge_model.step"
-    cq.Workplane("XY").box(600_000.0, 1000.0, 1000.0).val().exportStep(str(path))
+    write_step(box(600_000.0, 1000.0, 1000.0), path)
     return StepFixture(path=path, volumes_mm3=(600_000.0 * 1000.0 * 1000.0,), names=())
 
 
@@ -165,7 +158,7 @@ def unknown_units_file(out_dir: Path) -> StepFixture:
     """STEP с неизвестной единицей длины (FURLONG) для проверки отказа step_units."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "unknown_units.step"
-    cq.Workplane("XY").box(10.0, 10.0, 10.0).val().exportStep(str(path))
+    write_step(box(10.0, 10.0, 10.0), path)
     text = path.read_text(encoding="utf-8")
     match = _LENGTH_UNIT_RE.search(text)
     if match is None:
