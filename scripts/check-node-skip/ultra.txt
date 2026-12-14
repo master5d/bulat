@@ -1,0 +1,19 @@
+# Тесты, которые ULTRA (Windows ARM64, x64-Python 3.12 под эмуляцией) не может оценить. Список узла, а не список багов.
+# Шелл-тесты установщика (install.sh под Git Bash: нет flock, подмены docker) и проверка архива поставки.
+# Парсер PDF и бэкапы на ULTRA проходят (в отличие от Studio и хаба). Полный набор идёт ~28 минут: ULTRA запасной узел.
+# Это не оценка: хаб (эталон) прогоняет всё; остаток — `bash scripts/check-node.sh complement <slug>`.
+# Сгенерировано полным прогоном 2026-12-07 на дереве 58acdd7 минус известные падения хаба: 14 failed, 2689 passed, 9 skipped.
+
+tests/test_delivery.py::test_dockerignore_and_archive_exclude_secrets
+tests/test_install_demo.py::test_demo_failure_after_production_start[env0-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env1-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env2-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env3-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env4-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env5-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env6-demo_start_failed]
+tests/test_install_demo.py::test_demo_failure_after_production_start[env7-demo_version_mismatch]
+tests/test_install_demo.py::test_demo_install_and_update
+tests/test_install_demo.py::test_installer_clears_inherited_compose_settings
+tests/test_install_demo.py::test_real_shop_refuses_bootstrap_without_empty
+tests/test_install_demo.py::test_redirected_install_only_prints_credential_location

@@ -1,0 +1,104 @@
+{
+  "00000000-0000-4000-8000-000000000001": [
+    {
+      "day": "2026-11-23",
+      "planned_hours": "8.00",
+      "capacity_hours": "32.00",
+      "load": "0.2500",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-24",
+      "planned_hours": "16.00",
+      "capacity_hours": "32.00",
+      "load": "0.5000",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-25",
+      "planned_hours": "20.80",
+      "capacity_hours": "32.00",
+      "load": "0.6500",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-26",
+      "planned_hours": "24.00",
+      "capacity_hours": "32.00",
+      "load": "0.7500",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-27",
+      "planned_hours": "28.80",
+      "capacity_hours": "32.00",
+      "load": "0.9000",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-28",
+      "planned_hours": "0.00",
+      "capacity_hours": "0.00",
+      "load": null,
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-29",
+      "planned_hours": "0.00",
+      "capacity_hours": "0.00",
+      "load": null,
+      "overloaded": false
+    }
+  ],
+  "00000000-0000-4000-8000-000000000002": [
+    {
+      "day": "2026-11-23",
+      "planned_hours": "30.40",
+      "capacity_hours": "32.00",
+      "load": "0.9500",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-24",
+      "planned_hours": "38.40",
+      "capacity_hours": "32.00",
+      "load": "1.2000",
+      "overloaded": true
+    },
+    {
+      "day": "2026-11-25",
+      "planned_hours": "32.00",
+      "capacity_hours": "32.00",
+      "load": "1.0000",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-26",
+      "planned_hours": "12.00",
+      "capacity_hours": "32.00",
+      "load": "0.3750",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-27",
+      "planned_hours": "4.00",
+      "capacity_hours": "32.00",
+      "load": "0.1250",
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-28",
+      "planned_hours": "0.00",
+      "capacity_hours": "0.00",
+      "load": null,
+      "overloaded": false
+    },
+    {
+      "day": "2026-11-29",
+      "planned_hours": "0.00",
+      "capacity_hours": "0.00",
+      "load": null,
+      "overloaded": false
+    }
+  ]
+}

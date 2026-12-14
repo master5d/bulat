@@ -1,0 +1,44 @@
+{
+  "stages": [
+    "new",
+    "calc",
+    "approval",
+    "prep",
+    "work",
+    "done",
+    "closed",
+    "declined"
+  ],
+  "deals": [
+    {
+      "kind": "order",
+      "id": "00000000-0000-4000-8000-000000005001",
+      "number": "WORKED-1",
+      "title": "Тестовый заказ",
+      "counterparty_name": "Клиент Демо",
+      "amount": "1000000.00",
+      "stage": "work",
+      "ready_by": "2026-11-23",
+      "responsible_name": "demo-dispatcher",
+      "responsible_user_id": "44fb620a-de23-4f85-9d0b-e7906dbe7189",
+      "order_type_name": "Опоры навесов",
+      "order_type_id": "f38a4571-a2b6-4a6c-9192-96344778d3fc",
+      "paid_share": "0.3750"
+    },
+    {
+      "kind": "inquiry",
+      "id": "00000000-0000-4000-8000-000000005002",
+      "number": "ДЕМО-15-9",
+      "title": "Навес входной группы",
+      "counterparty_name": "Демо-клиент",
+      "amount": null,
+      "stage": "declined",
+      "ready_by": null,
+      "responsible_name": null,
+      "responsible_user_id": null,
+      "order_type_name": null,
+      "order_type_id": null,
+      "paid_share": null
+    }
+  ]
+}

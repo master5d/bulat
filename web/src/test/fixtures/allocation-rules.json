@@ -1,0 +1,46 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000001001",
+    "position": 1,
+    "name": "Металл по заказу 00-0412",
+    "direction": "out",
+    "counterparty_tax_id": "0011223344",
+    "purpose_contains": "металл",
+    "category": "materials",
+    "order_id": "00000000-0000-4000-8000-000000000101",
+    "active": true
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000001002",
+    "position": 2,
+    "name": "Поступления от Демо-Монтажа",
+    "direction": "in",
+    "counterparty_tax_id": "0098765109",
+    "purpose_contains": null,
+    "category": "client_receipt",
+    "order_id": null,
+    "active": true
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000001003",
+    "position": 3,
+    "name": "Зарплата",
+    "direction": null,
+    "counterparty_tax_id": null,
+    "purpose_contains": "заработн",
+    "category": "salary",
+    "order_id": null,
+    "active": true
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000001004",
+    "position": 4,
+    "name": "Аренда",
+    "direction": "out",
+    "counterparty_tax_id": "0055667788",
+    "purpose_contains": null,
+    "category": "rent",
+    "order_id": null,
+    "active": false
+  }
+]

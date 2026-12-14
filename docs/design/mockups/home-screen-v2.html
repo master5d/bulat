@@ -1,0 +1,253 @@
+<style>
+.bl{--ink:#0b0b0b;--ink2:#52514e;--ink3:#8d8c87;--line:#e6e5e1;--surf:#f7f7f5;--panel:#fff;--steel:#2a78d6;--steel2:#86b6ef;--steel3:#cde2fb;--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--money:#6b6a66;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.bl .opt-desc{color:var(--text-secondary);font-size:13px;margin:2px 0 10px}
+.bl .shot{background:var(--surf);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.bl .top{display:flex;align-items:center;gap:18px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bl .logo{font-weight:800;letter-spacing:.16em;font-size:12px}
+.bl .nav{display:flex;gap:14px;color:var(--ink2)}
+.bl .nav b{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink);padding-bottom:2px}
+.bl .who{margin-left:auto;color:var(--ink2);font-size:12px}
+.bl .body{padding:12px 14px}
+.bl .row2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.bl .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.bl .h{font-weight:650;font-size:13px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.bl .muted{color:var(--ink2)}
+.bl .small{font-size:11.5px;color:var(--ink2)}
+.bl .chip{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;white-space:nowrap;color:var(--ink)}
+.bl .dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.bl .ok .dot{background:var(--good)} .bl .wr .dot{background:var(--warn)} .bl .cr .dot{background:var(--crit)} .bl .nn .dot{background:#d9d8d3}
+.bl .ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:10px}
+.bl .ohead .t{font-size:15px;font-weight:700}
+.bl .kv{display:flex;flex-direction:column}
+.bl .kv span{font-size:11px;color:var(--ink3)}
+.bl .kv b{font-size:13.5px}
+.bl .gantt{display:grid;grid-template-columns:92px minmax(0,1fr) 150px;row-gap:8px;column-gap:10px;align-items:center}
+.bl .gh{position:relative;height:14px;font-size:10.5px;color:var(--ink3)}
+.bl .gh span{position:absolute;top:0}
+.bl .lab{font-size:12px}
+.bl .track{position:relative;height:30px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(20% - 1px),var(--line) calc(20% - 1px),var(--line) 20%)}
+.bl .tbar{position:absolute;top:3px;height:11px;border-radius:4px;background:var(--steel3);border:1px solid var(--steel2);box-sizing:border-box;overflow:hidden}
+.bl .tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--steel)}
+.bl .mbar{position:absolute;top:18px;height:7px;border-radius:4px;background:#e9e8e4}
+.bl .mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--money)}
+.bl .mbar s{position:absolute;top:0;bottom:0;left:100%;border-radius:0 4px 4px 0;background:var(--crit);text-decoration:none}
+.bl .today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.35}
+.bl .money{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:11.5px}
+.bl .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--ink2)}
+.bl .sw{display:inline-block;width:18px;height:7px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.bl .feed{display:flex;flex-direction:column;gap:9px}
+.bl .it{border-top:1px solid var(--line);padding-top:8px}
+.bl .it:first-child{border-top:0;padding-top:0}
+.bl .ava{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--steel3);color:#184f95;font-size:10px;font-weight:700;margin-right:5px;vertical-align:-4px}
+.bl .btn{display:inline-block;padding:3px 9px;border-radius:6px;border:1px solid var(--ink);font-size:11.5px;font-weight:600;background:var(--ink);color:#fff;margin:5px 6px 0 0}
+.bl .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.bl .count{font-size:11px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:0 7px}
+.bl .hero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bl .hero b{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.bl .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.bl .tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.bl .tile span{display:block;font-size:11px;color:var(--ink3)}
+.bl .tile b{font-size:18px}
+.bl .grid3{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px}
+.bl .olist{display:grid;grid-template-columns:minmax(0,1.6fr) 120px minmax(0,1fr);gap:7px 10px;align-items:center;font-size:12px}
+.bl .trk{display:flex;gap:2px}
+.bl .trk span{width:14px;height:8px;border-radius:2px;background:#e6e5e1}
+.bl .trk .d{background:var(--steel)} .bl .trk .n{background:#fff;box-shadow:inset 0 0 0 2px var(--steel)}
+.bl .heat{display:grid;grid-template-columns:86px repeat(6,minmax(0,1fr));gap:2px;font-size:11.5px;margin-top:4px}
+.bl .heat .c{height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.bl .heat .hd{height:auto;color:var(--ink3);font-size:10.5px}
+.bl .heat .rl{justify-content:flex-start}
+.bl .l0{background:#cde2fb} .bl .l1{background:#86b6ef} .bl .l2{background:#256abf;color:#fff} .bl .l3{background:#184f95;color:#fff;box-shadow:inset 0 0 0 2px var(--crit)}
+.bl .agent{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:3px solid var(--steel);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.bl .agent .btn{margin:0 0 0 0}
+.bl .board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.bl .col{background:#efeeea;border-radius:8px;padding:6px;min-height:190px}
+.bl .col.hot{box-shadow:inset 0 0 0 2px var(--crit)}
+.bl .col h4{font-size:11.5px;margin:2px 2px 6px;display:flex;justify-content:space-between;gap:4px}
+.bl .tk{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;margin-bottom:6px;font-size:11px}
+.bl .tk b{font-size:11.5px}
+.bl .meter{height:5px;width:70%;background:#e9e8e4;border-radius:3px;margin:5px 0 4px;position:relative}
+.bl .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--money);border-radius:3px}
+.bl .meter s{position:absolute;top:0;bottom:0;left:100%;background:var(--crit);border-radius:0 3px 3px 0;text-decoration:none}
+.bl .note{font-size:11px;color:var(--ink3);margin-top:8px}
+</style>
+
+<div class="bl">
+<h2>Что Булат показывает первым, когда его открывают утром?</h2>
+<p class="subtitle">Три наброска, данные вымышленные. Стиль черновой: сейчас решаем, что на экране главное, а не цвета. Остальные экраны тоже будут. Кликни вариант или ответь в терминале, можно «A, но с …».</p>
+
+<div class="options">
+
+<!-- ===================== A ===================== -->
+<div class="option" data-choice="a" onclick="toggleSelect(this)">
+<div class="letter">A</div>
+<div class="content">
+<h3>Заказ: график участков, под каждым — деньги</h3>
+<p class="opt-desc">Полоса срока по каждому участку, под ней полоса денег: сколько потрачено из сметы. Перерасход уходит красным хвостом за край. Справа — что сделали агенты и что ждёт решения.</p>
+<div class="shot">
+ <div class="top"><span class="logo">БУЛАТ</span><span class="nav"><span>Утро</span><b>Заказы</b><span>Цех</span><span>Материалы</span><span>Деньги</span></span><span class="who">Владелец цеха</span></div>
+ <div class="body">
+  <div class="row2">
+   <div class="card">
+    <div class="ohead">
+     <span class="t">0412 · Навес 18 × 6 м, 4,2 т</span><span class="muted">ООО «Демо-Строй»</span>
+     <span class="kv"><span>Цена</span><b>1 240 000 ₽</b></span>
+     <span class="kv"><span>Себестоимость: смета → прогноз</span><b>967 → 1 066 тыс.</b></span>
+     <span class="kv"><span>Маржа: смета → прогноз</span><b>22 % → 14 % <span class="chip wr"><span class="dot"></span>▼ −8 п.</span></b></span>
+    </div>
+    <div class="gantt">
+     <div></div>
+     <div class="gh"><span style="left:0">3–7 ноя</span><span style="left:20%">10–14</span><span style="left:40%">17–21</span><span style="left:60%">24–28</span><span style="left:80%">1–5 дек</span></div>
+     <div></div>
+
+     <div class="lab">Заготовка</div>
+     <div class="track"><div class="tbar" style="left:0;width:14%" title="Заготовка: 3–9 ноя, готово"><i style="width:100%"></i></div><div class="mbar" style="left:0;width:14%" title="Заготовка: 38 из 40 тыс. ₽"><i style="width:95%"></i></div><div class="today" style="left:34%"></div></div>
+     <div class="money">38 / 40 тыс. ₽ <span class="chip ok"><span class="dot"></span>✓ в смете</span></div>
+
+     <div class="lab">Сборка</div>
+     <div class="track"><div class="tbar" style="left:10%;width:16%" title="Сборка: 7–12 ноя, готово"><i style="width:100%"></i></div><div class="mbar" style="left:10%;width:16%" title="Сборка: 52 из 48 тыс. ₽, +8 %"><i style="width:100%"></i><s style="width:8%"></s></div><div class="today" style="left:34%"></div></div>
+     <div class="money">52 / 48 тыс. ₽ <span class="chip wr"><span class="dot"></span>▲ +8 %</span></div>
+
+     <div class="lab"><b>Обварка</b></div>
+     <div class="track"><div class="tbar" style="left:22%;width:20%" title="Обварка: 11–20 ноя, идёт, 60 % срока"><i style="width:60%"></i></div><div class="mbar" style="left:22%;width:20%" title="Обварка: 61 из 47 тыс. ₽, +30 % при 60 % срока"><i style="width:100%"></i><s style="width:30%"></s></div><div class="today" style="left:34%"></div></div>
+     <div class="money"><b>61 / 47 тыс. ₽</b> <span class="chip cr"><span class="dot"></span>■ +30 %</span></div>
+
+     <div class="lab">Подготовка</div>
+     <div class="track"><div class="tbar" style="left:40%;width:12%" title="Подготовка: 17–22 ноя, план"></div><div class="mbar" style="left:40%;width:12%" title="Подготовка: смета 18 тыс. ₽"></div><div class="today" style="left:34%"></div></div>
+     <div class="money muted">0 / 18 тыс. ₽ <span class="chip nn"><span class="dot"></span>план</span></div>
+
+     <div class="lab">Покраска</div>
+     <div class="track"><div class="tbar" style="left:50%;width:18%" title="Покраска: 22–29 ноя, план"></div><div class="mbar" style="left:50%;width:18%" title="Покраска: смета 26 тыс. ₽"></div><div class="today" style="left:34%"></div></div>
+     <div class="money muted">0 / 26 тыс. ₽ <span class="chip nn"><span class="dot"></span>план</span></div>
+
+     <div class="lab">Склад</div>
+     <div class="track"><div class="tbar" style="left:66%;width:10%" title="Склад: план"></div><div class="mbar" style="left:66%;width:10%" title="Склад: смета 4 тыс. ₽"></div><div class="today" style="left:34%"></div></div>
+     <div class="money muted">0 / 4 тыс. ₽</div>
+
+     <div class="lab">Отгрузка</div>
+     <div class="track"><div class="tbar" style="left:76%;width:6%" title="Отгрузка: 2 дек, план"></div><div class="mbar" style="left:76%;width:6%" title="Отгрузка: смета 6 тыс. ₽"></div><div class="today" style="left:34%"></div></div>
+     <div class="money muted">0 / 6 тыс. ₽</div>
+    </div>
+    <div class="legend"><span><span class="sw" style="background:var(--steel)"></span>срок: пройдено</span><span><span class="sw" style="background:var(--steel3);border:1px solid var(--steel2)"></span>срок: впереди</span><span><span class="sw" style="background:var(--money)"></span>деньги: потрачено из сметы</span><span><span class="sw" style="background:var(--crit)"></span>перерасход</span><span>| сегодня, 13 ноя</span></div>
+   </div>
+   <div class="card">
+    <div class="h">Ждёт решения <span class="count">2</span></div>
+    <div class="feed">
+     <div class="it"><span class="ava">Д</span><b>Диспетчер</b> <span class="small">08:40</span><br>Счёт на второй платёж 40 % — 496 000 ₽ — готов в Эльбе.<br><span class="btn">Отправить клиенту</span><span class="btn ghost">Открыть</span></div>
+     <div class="it"><span class="ava">Т</span><b>Технолог</b> <span class="small">09:05</span><br>Обварка: +14 ч к норме, сварка на высоте. Поднять норму сварки навесов на 12 % в следующих КП?<br><span class="btn">Принять</span><span class="btn ghost">Отклонить</span></div>
+    </div>
+    <div class="h" style="margin-top:14px">Сделали агенты сегодня</div>
+    <div class="feed small">
+     <div class="it"><span class="ava">Л</span>07:55 · Заявка на краску RAL 7024 ушла поставщику по разрешённому шаблону.</div>
+     <div class="it"><span class="ava">Д</span>07:30 · Банк: аванс 50 % (620 000 ₽) поступил, отмечено в заказе.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+</div>
+
+<!-- ===================== B ===================== -->
+<div class="option" data-choice="b" onclick="toggleSelect(this)">
+<div class="letter">B</div>
+<div class="content">
+<h3>Утро владельца: прибыль, решения, все заказы</h3>
+<p class="opt-desc">Сверху прибыль месяца против базы — то самое «прибыль пошла вверх». Слева то, что ждёт решения. Справа все заказы с прогнозом маржи и загрузка участков на неделю.</p>
+<div class="shot">
+ <div class="top"><span class="logo">БУЛАТ</span><span class="nav"><b>Утро</b><span>Заказы</span><span>Цех</span><span>Материалы</span><span>Деньги</span></span><span class="who">Владелец цеха</span></div>
+ <div class="body">
+  <div class="hero"><span class="muted">Прибыль за октябрь</span><b>412 тыс. ₽</b><span class="chip ok"><span class="dot"></span>▲ +18 % к базе</span><span class="small">база — средняя за 6 месяцев до Булата: 349 тыс. ₽</span></div>
+  <div class="tiles">
+   <div class="tile"><span>В работе</span><b>9 заказов</b></div>
+   <div class="tile"><span>Идут в минус</span><b>2</b> <span class="chip cr" style="display:inline-flex"><span class="dot"></span>■ 0409, 0412</span></div>
+   <div class="tile"><span>Ждут твоего решения</span><b>4</b></div>
+   <div class="tile"><span>Должны нам</span><b>1,1 млн ₽</b> <span class="small" style="display:inline">2 просрочены</span></div>
+  </div>
+  <div class="grid3">
+   <div class="card">
+    <div class="h">Ждёт решения <span class="count">4</span></div>
+    <div class="feed small">
+     <div class="it"><span class="ava">Д</span>Отправить счёт 496 000 ₽ по 0412<br><span class="btn">Отправить</span></div>
+     <div class="it"><span class="ava">Т</span>Поднять норму сварки навесов на 12 %<br><span class="btn">Принять</span></div>
+     <div class="it"><span class="ava">Л</span>Сдвинуть 0418 на четверг: разгрузить обварку<br><span class="btn">Одобрить</span></div>
+     <div class="it"><span class="ava">Д</span>КП 0421 «Козырёк» клиенту: 312 тыс. ₽ ±15 %<br><span class="btn">Отправить</span></div>
+    </div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <div class="card">
+     <div class="h">Заказы</div>
+     <div class="olist">
+      <span class="small">заказ</span><span class="small">участок</span><span class="small">маржа: прогноз</span>
+      <span><b>0412</b> Навес 18 × 6 м</span><span class="trk" title="Обварка, 3 из 7"><span class="d"></span><span class="d"></span><span class="n"></span><span></span><span></span><span></span><span></span></span><span>14 % <span class="chip wr"><span class="dot"></span>▼ смета 22 %</span></span>
+      <span><b>0415</b> Лестница с площадкой</span><span class="trk" title="Сборка, 2 из 7"><span class="d"></span><span class="n"></span><span></span><span></span><span></span><span></span><span></span></span><span>27 % <span class="chip ok"><span class="dot"></span>✓</span></span>
+      <span><b>0418</b> Ворота откатные 6 м</span><span class="trk" title="Заготовка, 1 из 7"><span class="n"></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span>19 % <span class="chip ok"><span class="dot"></span>✓</span></span>
+      <span><b>0409</b> Ферма 24 м</span><span class="trk" title="Покраска, 5 из 7"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="n"></span><span></span><span></span></span><span>6 % <span class="chip cr"><span class="dot"></span>■ смета 21 %</span></span>
+      <span><b>0420</b> Ограждение 120 м</span><span class="small">КП у клиента</span><span class="small">предрасчёт 1,9 млн ±15 %</span>
+     </div>
+    </div>
+    <div class="card">
+     <div class="h">Загрузка участков, эта неделя</div>
+     <div class="heat">
+      <span class="c hd"></span><span class="c hd">Пн</span><span class="c hd">Вт</span><span class="c hd">Ср</span><span class="c hd">Чт</span><span class="c hd">Пт</span><span class="c hd">Сб</span>
+      <span class="c rl">Заготовка</span><span class="c l1">70 %</span><span class="c l2">85 %</span><span class="c l1">60 %</span><span class="c l0">40 %</span><span class="c l1">55 %</span><span class="c l0">20 %</span>
+      <span class="c rl">Сборка</span><span class="c l2">90 %</span><span class="c l2">95 %</span><span class="c l2">80 %</span><span class="c l1">75 %</span><span class="c l1">60 %</span><span class="c l0">30 %</span>
+      <span class="c rl"><b>Обварка</b></span><span class="c l3" title="перегруз">! 120 %</span><span class="c l3" title="перегруз">! 135 %</span><span class="c l3" title="перегруз">! 128 %</span><span class="c l3" title="перегруз">! 110 %</span><span class="c l2">95 %</span><span class="c l0">40 %</span>
+      <span class="c rl">Покраска</span><span class="c l0">50 %</span><span class="c l0">40 %</span><span class="c l2">85 %</span><span class="c l2">90 %</span><span class="c l2">100 %</span><span class="c l1">60 %</span>
+     </div>
+     <div class="legend"><span><span class="sw" style="background:#cde2fb"></span>до 50 %</span><span><span class="sw" style="background:#86b6ef"></span>50–80 %</span><span><span class="sw" style="background:#256abf"></span>80–100 %</span><span><span class="sw" style="background:#184f95;box-shadow:inset 0 0 0 2px var(--crit)"></span>! перегруз</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+</div>
+
+<!-- ===================== C ===================== -->
+<div class="option" data-choice="c" onclick="toggleSelect(this)">
+<div class="letter">C</div>
+<div class="content">
+<h3>Цех сегодня: участки колонками, заказы карточками</h3>
+<p class="opt-desc">Где какой заказ и сколько часов он съел против нормы. Узкое место обведено. Сверху агент предлагает, как разгрузить узкое место.</p>
+<div class="shot">
+ <div class="top"><span class="logo">БУЛАТ</span><span class="nav"><span>Утро</span><span>Заказы</span><b>Цех</b><span>Материалы</span><span>Деньги</span></span><span class="who">Владелец цеха</span></div>
+ <div class="body">
+  <div class="agent"><span class="ava">Л</span><span><b>Логист:</b> обварка перегружена до среды. Предлагаю перенести 0418 на четверг, а второго сварщика из сборки поставить на 0412.</span><span class="btn">Одобрить</span><span class="btn ghost">Обсудить</span></div>
+  <div class="board">
+   <div class="col"><h4><span>Заготовка</span><span class="muted">2</span></h4>
+    <div class="tk"><b>0418</b> Ворота 6 м<div class="meter" title="6 из 14 ч"><i style="width:43%"></i></div>6 / 14 ч <span class="chip ok"><span class="dot"></span>✓</span></div>
+    <div class="tk"><b>0421</b> Козырёк<div class="small">ждёт металл, приход в пт</div></div>
+   </div>
+   <div class="col"><h4><span>Сборка</span><span class="muted">2</span></h4>
+    <div class="tk"><b>0415</b> Лестница<div class="meter" title="12 из 20 ч"><i style="width:60%"></i></div>12 / 20 ч <span class="chip ok"><span class="dot"></span>✓</span></div>
+    <div class="tk"><b>0419</b> Площадка<div class="meter" title="9 из 8 ч, +12 %"><i style="width:100%"></i><s style="width:12%"></s></div>9 / 8 ч <span class="chip wr"><span class="dot"></span>▲ +12 %</span></div>
+   </div>
+   <div class="col hot"><h4><span><b>Обварка</b></span><span>! 4</span></h4>
+    <div class="tk"><b>0412</b> Навес 18 × 6<div class="meter" title="61 из 47 ч, +30 %"><i style="width:100%"></i><s style="width:30%"></s></div>61 / 47 ч <span class="chip cr"><span class="dot"></span>■ +30 %</span></div>
+    <div class="tk"><b>0416</b> Стеллаж<div class="meter" title="10 из 16 ч"><i style="width:62%"></i></div>10 / 16 ч <span class="chip ok"><span class="dot"></span>✓</span></div>
+    <div class="tk"><b>0417</b> Перила<div class="meter" title="4 из 6 ч"><i style="width:66%"></i></div>4 / 6 ч</div>
+    <div class="tk"><b>0422</b> Каркас<div class="small">в очереди</div></div>
+   </div>
+   <div class="col"><h4><span>Подготовка</span><span class="muted">1</span></h4>
+    <div class="tk"><b>0413</b> Рама<div class="meter" title="3 из 4 ч"><i style="width:75%"></i></div>3 / 4 ч <span class="chip ok"><span class="dot"></span>✓</span></div>
+   </div>
+   <div class="col"><h4><span>Покраска</span><span class="muted">2</span></h4>
+    <div class="tk"><b>0409</b> Ферма 24 м<div class="meter" title="22 из 14 ч, +57 %"><i style="width:100%"></i><s style="width:40%"></s></div>22 / 14 ч <span class="chip cr"><span class="dot"></span>■ +57 %</span></div>
+    <div class="tk"><b>0414</b> Опоры<div class="meter" title="5 из 6 ч"><i style="width:83%"></i></div>5 / 6 ч</div>
+   </div>
+   <div class="col"><h4><span>Склад</span><span class="muted">1</span></h4>
+    <div class="tk"><b>0411</b> Балки<div class="small">готово к отгрузке</div></div>
+   </div>
+   <div class="col"><h4><span>Отгрузка</span><span class="muted">0</span></h4>
+    <div class="small" style="padding:2px">Машина на пятницу заказана, ждёт подтверждения</div>
+   </div>
+  </div>
+  <div class="note">Часы — факт по отметкам рабочих (QR на маршрутном листе) против нормы из сметы.</div>
+ </div>
+</div>
+</div>
+</div>
+
+</div>
+</div>

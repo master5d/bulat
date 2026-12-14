@@ -1,0 +1,57 @@
+{
+  "on": "2026-11-23",
+  "scheme": "piece",
+  "day": {
+    "hours": "4.00",
+    "hours_pending": "2.00",
+    "piece_pay": "1800.00",
+    "piece_pay_pending": "0.00"
+  },
+  "month": {
+    "hours": "4.00",
+    "hours_pending": "2.00",
+    "piece_pay": "1800.00",
+    "piece_pay_pending": "0.00"
+  },
+  "entries": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "order_id": "00000000-0000-4000-8000-000000000010",
+      "order_number": "F-1",
+      "section_id": "00000000-0000-4000-8000-000000000001",
+      "started_at": "2026-11-23T08:00:00Z",
+      "ended_at": "2026-11-23T12:00:00Z",
+      "work_date": "2026-11-23",
+      "hours": "4.00",
+      "quantity": null,
+      "status": "approved",
+      "source": "phone"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "order_id": "00000000-0000-4000-8000-000000000010",
+      "order_number": "F-1",
+      "section_id": "00000000-0000-4000-8000-000000000001",
+      "started_at": "2026-11-23T13:00:00Z",
+      "ended_at": "2026-11-23T15:00:00Z",
+      "work_date": "2026-11-23",
+      "hours": "2.00",
+      "quantity": null,
+      "status": "pending",
+      "source": "phone"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "order_id": "00000000-0000-4000-8000-000000000010",
+      "order_number": "F-1",
+      "section_id": "00000000-0000-4000-8000-000000000001",
+      "started_at": null,
+      "ended_at": null,
+      "work_date": "2026-11-23",
+      "hours": "0.00",
+      "quantity": "4.000",
+      "status": "approved",
+      "source": "phone"
+    }
+  ]
+}

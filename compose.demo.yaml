@@ -1,0 +1,41 @@
+name: bulat-demo
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    env_file: demo.env
+    environment:
+      POSTGRES_USER: bulat
+      POSTGRES_DB: bulat
+    volumes:
+      - demo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bulat -d bulat"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  core:
+    image: bulat:local
+    pull_policy: never
+    restart: unless-stopped
+    env_file: demo.env
+    environment:
+      BULAT_DEMO: "1"
+      BULAT_DATABASE_URL: postgresql+psycopg://bulat@db:5432/bulat
+      PGPASSWORD: ${POSTGRES_PASSWORD:?use --env-file demo.env}
+    ports:
+      - "127.0.0.1:${BULAT_DEMO_PORT:-8081}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  demo_pgdata:

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "75a92937-dff1-4bb8-81fe-ffecd043920e",
+    "name": "Раскрой листа",
+    "mode": "per_load",
+    "position": 1,
+    "rates": [
+      {
+        "id": "9bb17532-bc2a-4c06-8885-78ef4c6a83d3",
+        "operation_id": "75a92937-dff1-4bb8-81fe-ffecd043920e",
+        "valid_from": "2026-11-01",
+        "hour_price": "3600.00",
+        "default_minutes": "4.00"
+      }
+    ]
+  },
+  {
+    "id": "b5509815-d209-41af-a269-df51c1ad1673",
+    "name": "Гибка пластин",
+    "mode": "per_piece",
+    "position": 2,
+    "rates": [
+      {
+        "id": "dad7227c-11d9-49e3-89d8-76067f7180a1",
+        "operation_id": "b5509815-d209-41af-a269-df51c1ad1673",
+        "valid_from": "2026-11-01",
+        "hour_price": "2400.00",
+        "default_minutes": "1.25"
+      }
+    ]
+  }
+]

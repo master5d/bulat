@@ -1,0 +1,54 @@
+{
+  "on": "2026-11-23",
+  "profit": {
+    "method": "operating_profit_v1",
+    "period": { "start": "2026-11-01", "end": "2026-11-30" },
+    "operating_profit": "412350.00",
+    "base_per_month": "349000.00",
+    "base_status": "full"
+  },
+  "tiles": {
+    "in_work": 9,
+    "going_negative": 2,
+    "pending_decisions": 4,
+    "owed": "1100000.00",
+    "owed_overdue": "350000.00"
+  },
+  "unallocated": { "count": 12, "in": "84500.00", "out": "23100.50" },
+  "pending": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000a1",
+      "action": "invoice.create",
+      "title": "Черновик счёта клиенту",
+      "reason": "Этап «Аванс» по заказу 00-0412 наступил, счёта нет",
+      "expires_at": "2026-11-30T09:00:00+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a2",
+      "action": "invoice.create",
+      "title": "Черновик счёта клиенту",
+      "reason": "Этап «Расчёт» по заказу 00-0415 наступил, счёта нет",
+      "expires_at": "2026-12-01T09:00:00+00:00"
+    }
+  ],
+  "overdue": [
+    {
+      "invoice_id": "00000000-0000-4000-8000-0000000000b1",
+      "number": "00-041",
+      "order_number": "00-0409",
+      "outstanding": "250000.00",
+      "days_overdue": 13
+    },
+    {
+      "invoice_id": "00000000-0000-4000-8000-0000000000b2",
+      "number": "00-044",
+      "order_number": "00-0412",
+      "outstanding": "100000.00",
+      "days_overdue": 5
+    }
+  ],
+  "load": [
+    { "section": "Заготовка", "load_percent": 64, "overloaded": false },
+    { "section": "Сборка", "load_percent": 96, "overloaded": true }
+  ]
+}

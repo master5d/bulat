@@ -1,0 +1,32 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Заготовка",
+    "position": 1,
+    "people": 4,
+    "shift_hours": "8.00",
+    "auto_approve": false,
+    "planned_rate": "400.00",
+    "workdays": [0, 1, 2, 3, 4]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "name": "Сборка",
+    "position": 2,
+    "people": 4,
+    "shift_hours": "8.00",
+    "auto_approve": false,
+    "planned_rate": "450.00",
+    "workdays": [0, 1, 2, 3, 4]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "name": "Покраска",
+    "position": 3,
+    "people": 2,
+    "shift_hours": "8.00",
+    "auto_approve": false,
+    "planned_rate": "380.00",
+    "workdays": [0, 1, 2, 3, 4]
+  }
+]

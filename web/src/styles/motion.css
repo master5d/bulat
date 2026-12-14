@@ -1,0 +1,11 @@
+/*
+ * Motion 2 from DESIGN.md: no appearance, expand or movement animation; only color changes and the focus ring.
+ * The rule stays outside @layer: unlayered declarations outrank every layer, so it beats the Tailwind utilities
+ * (layer `utilities`) and the motion classes of the ui-kit copy without !important.
+ */
+*,
+*::before,
+*::after {
+  animation: none;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+}

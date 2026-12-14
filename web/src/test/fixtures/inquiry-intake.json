@@ -1,0 +1,114 @@
+{
+  "id": "0b7f3c1e-5a52-4f0e-9d3b-6c1a2e8f4a10",
+  "status": "open",
+  "revision": 3,
+  "file": {
+    "id": "7d2e9a44-1c3b-4b8e-a6f0-52c9d1e07b33",
+    "name": "demo-project.pdf",
+    "size": 482113,
+    "pages": 2
+  },
+  "summary": {
+    "pages": 2,
+    "unread_pages": [],
+    "tables": 2,
+    "unknown_tables": 1,
+    "rows": 4,
+    "flagged_rows": 1,
+    "blocking": 1,
+    "waiting_model": 0,
+    "model_failed": 0,
+    "skipped_no_volume": 0,
+    "step_unit": null,
+    "step_extent_mm": null
+  },
+  "vision": { "1": "read" },
+  "tables": [
+    {
+      "id": "t1",
+      "page": 1,
+      "title": "Спецификация металла",
+      "kind": "spec",
+      "header": ["Поз.", "Профиль", "ГОСТ", "Сталь", "Длина", "Кол.", "Масса, кг", "Итого"],
+      "mapping": { "position": 0, "profile": 1, "standard": 2, "steel": 3, "length": 4, "quantity": 5, "weight": 6, "total": 7 },
+      "mapped_by": "header",
+      "mark": "Б-1",
+      "mark_count": 2,
+      "excluded": false,
+      "declared_total": "844.0",
+      "total_cells": ["", "", "", "", "", "", "", "844.0"],
+      "rows": [
+        {
+          "id": "t1r1",
+          "page": 1,
+          "cells": ["1", "Балка 20Б1", "ГОСТ 26020-83", "С255", "6000", "4", "129.6", "518.4"],
+          "fields": {
+            "position": "1", "profile": "Балка 20Б1", "standard": "ГОСТ 26020-83", "steel": "С255",
+            "length": "6000", "quantity": "4", "weight": "129.6", "total": "518.4"
+          },
+          "origin": "text",
+          "edited": false,
+          "confirmed": false,
+          "excluded": false
+        },
+        {
+          "id": "t1r2",
+          "page": 1,
+          "cells": ["2", "Уголок 50х5", "ГОСТ 8509-93", "С245", "2400", "10", "9.0", "90.0"],
+          "fields": {
+            "position": "2", "profile": "Уголок 50х5", "standard": "ГОСТ 8509-93", "steel": "С245",
+            "length": "2400", "quantity": "10", "weight": "9.0", "total": "90.0"
+          },
+          "origin": "vision",
+          "edited": false,
+          "confirmed": false,
+          "excluded": false
+        },
+        {
+          "id": "t1r3",
+          "page": 1,
+          "cells": ["3", "Лист 10", "ГОСТ 19903-2015", "С255", "1500", "2", "117.8", "235.6"],
+          "fields": {
+            "position": "3", "profile": "Лист 10", "standard": "ГОСТ 19903-2015", "steel": "С255",
+            "length": "1500", "quantity": "2", "weight": "117.8", "total": "235.6"
+          },
+          "origin": "text",
+          "edited": false,
+          "confirmed": false,
+          "excluded": false
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "page": 2,
+      "title": "Таблица на странице 2",
+      "kind": "unknown",
+      "header": ["Обозн.", "Наименование", "Число"],
+      "mapping": null,
+      "mapped_by": null,
+      "mark": null,
+      "mark_count": null,
+      "excluded": false,
+      "declared_total": null,
+      "rows": [
+        {
+          "id": "t2r1",
+          "page": 2,
+          "cells": ["К-1", "Косынка", "8"],
+          "fields": null,
+          "origin": "text",
+          "edited": false,
+          "confirmed": false,
+          "excluded": false
+        }
+      ]
+    }
+  ],
+  "flags": [
+    { "code": "vision_row", "blocking": true, "table": "t1", "row": "t1r2", "page": 1 },
+    { "code": "table_unknown", "blocking": false, "table": "t2", "row": null, "page": 2 }
+  ],
+  "can_accept": false,
+  "result": null
+}

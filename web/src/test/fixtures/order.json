@@ -1,0 +1,19 @@
+{
+  "id": "00000000-0000-4000-8000-000000000101",
+  "number": "00-0412",
+  "legal_entity_id": "00000000-0000-4000-8000-000000000301",
+  "counterparty_id": "00000000-0000-4000-8000-000000000201",
+  "title": "Каркас навеса склада",
+  "mass_t": null,
+  "price_net": "1250000.00",
+  "vat_rate": "0.2000",
+  "status": "active",
+  "estimate_date": "2026-11-02",
+  "inquiry_id": null,
+  "inquiry_metal_mode": null,
+  "ready_by": "2026-11-23",
+  "responsible_name": "demo-dispatcher",
+  "order_type_name": "Опоры навесов",
+  "responsible_user_id": "44fb620a-de23-4f85-9d0b-e7906dbe7189",
+  "order_type_id": "f38a4571-a2b6-4a6c-9192-96344778d3fc"
+}

@@ -1,0 +1,14 @@
+.git/
+.env
+.env.*
+demo.env
+*.token
+backups/
+dist/
+node_modules/
+web/node_modules/
+web/dist/
+.venv/
+.superpowers/
+**/__pycache__/
+.pytest_cache/

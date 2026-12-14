@@ -1,0 +1,92 @@
+[
+  {
+    "name": "account.create",
+    "title": "Денежный счёт",
+    "risk": "low",
+    "never": null,
+    "roles": ["owner"],
+    "agent": false,
+    "stage": null
+  },
+  {
+    "name": "allocation.run",
+    "title": "Прогон правил разнесения",
+    "risk": "medium",
+    "never": null,
+    "roles": ["owner", "staff"],
+    "agent": true,
+    "stage": 0
+  },
+  {
+    "name": "invoice.issue",
+    "title": "Выставление счёта",
+    "risk": "high",
+    "never": null,
+    "roles": ["owner", "staff"],
+    "agent": true,
+    "stage": 1
+  },
+  {
+    "name": "operation.allocate",
+    "title": "Разнесение операции",
+    "risk": "medium",
+    "never": null,
+    "roles": ["owner", "staff"],
+    "agent": true,
+    "stage": 1
+  },
+  {
+    "name": "order.create",
+    "title": "Заказ",
+    "risk": "high",
+    "never": 3,
+    "roles": ["owner", "staff"],
+    "agent": true,
+    "stage": 1
+  },
+  {
+    "name": "pay_rate.add",
+    "title": "Ставка работника",
+    "risk": "high",
+    "never": 4,
+    "roles": ["owner"],
+    "agent": true,
+    "stage": 1
+  },
+  {
+    "name": "reminder.send",
+    "title": "Напоминание клиенту об оплате",
+    "risk": "medium",
+    "never": null,
+    "roles": ["owner", "staff"],
+    "agent": true,
+    "stage": 2
+  },
+  {
+    "name": "task.accept",
+    "title": "Приёмка задания",
+    "risk": "low",
+    "never": null,
+    "roles": ["master", "owner", "staff", "technologist"],
+    "agent": false,
+    "stage": null
+  },
+  {
+    "name": "task.start",
+    "title": "Начало задания",
+    "risk": "low",
+    "never": null,
+    "roles": ["master", "owner"],
+    "agent": false,
+    "stage": null
+  },
+  {
+    "name": "worker.create",
+    "title": "Работник",
+    "risk": "high",
+    "never": 4,
+    "roles": ["owner"],
+    "agent": false,
+    "stage": null
+  }
+]

@@ -1,0 +1,70 @@
+2026-11-03 design-new: contract v1 (draft)
+2026-11-03 design-consult cockpit-plan5: принято 5, отвергнуто 1; применено предложение 2 (моно для цифр), конфликт «тёмная тема» — владельцу, контракт оставлен (contract=draft)
+2026-11-03 design-new: contract v1 (ok) — dials 2/2/7 словом владельца (выбор из трёх вариантов «Утра»)
+2026-11-03 plan5-task6: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task6: кандидат в ui-kit: Dialog, MorphingCard и ThemeToggle несут классы движения (animate-*, duration-200, transition-all, transition-opacity) — проекту с motion ≤ 2 нужен вариант без движения; Булат гасит их своим motion.css
+2026-11-03 plan5-task7: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task8: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task8: кандидат в ui-kit: tabs — вкладки без панелей (role=tablist, стрелки, плотность h-8), в ките их нет
+2026-11-03 plan5-task8: кандидат в ui-kit: status-badge — статус цветом, иконкой lucide и словами одним компонентом; тону neutral нет токена status-neutral
+2026-11-03 plan5-task8: кандидат в ui-kit: table — плотная таблица (строки h-8, 13 px, числовые колонки моно справа)
+2026-11-03 plan5-task8: кандидат в ui-kit: подпись закрытия диалога пропом — DialogContent зашивает sr-only «Close» по-английски, перевести её проект не может
+2026-11-03 plan5-task9: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task9: кандидат в ui-kit: tooltip — подсказка по фокусу и наведению (role=tooltip, aria-describedby, закрытие по Escape) без анимации появления, в ките её нет
+2026-11-03 plan5-task10: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task11: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task11: кандидат в ui-kit: select — выпадающий список на нативном select с видом Input кита (рамка, высота, кольцо фокуса) без его классов движения; в ките его нет, живёт в components/field-error.tsx (отдельного файла у задачи нет)
+2026-11-03 plan5-task11: кандидат в ui-kit: form-field — подпись, поле, подсказка и ошибка поля одним компонентом (aria-invalid, aria-describedby на подсказку и ошибку); в ките есть Label и Input, но не их связка с ошибкой
+2026-11-03 plan5-task12: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task12: кандидат в ui-kit: button вариант danger — заливка error с текстом on-primary и значком для шагов, которые не вернуть (отмена счёта, отключение правила); у Button кита только default, secondary, outline и ghost, Булат собирает вид классами в money/allocate-dialog.tsx
+2026-11-03 plan5-task12: кандидат в ui-kit: textarea — многострочное поле с видом Input кита (рамка, текст, кольцо фокуса) без его классов движения; в ките его нет, живёт в money/invoices-tab.tsx (components/ вне файлов задачи)
+2026-11-03 plan5-task12: кандидат в ui-kit: confirm-dialog — подтверждение поверх Dialog кита (заголовок, описание, «оставить» и «подтвердить», отказ сервера словами внутри диалога); живёт в money/allocate-dialog.tsx
+2026-11-03 plan5-task12 fix1: textarea, confirm-dialog и danger-button перенесены в web/src/components/ (ревью r0)
+2026-11-03 plan5-task13: engine=manual audit=ok contract=ok
+2026-11-03 plan5-task13: кандидат в ui-kit: checkbox — флажок на нативном input type="checkbox" внутри своей подписи (галочка цветом accent-primary, кольцо фокуса как у Input кита, без классов движения); в ките его нет, живёт в web/src/components/checkbox.tsx
+2026-11-03 plan5-task13 fix1: tabs — ручная активация (стрелка двигает фокус), RequireRole в оболочке без своего main и второй кнопки выхода, пункт «Настройки» только owner
+2026-11-03 plan5-final-fix A: лента — ожидающие предложения разноски, порядок участков по id при равной позиции, лицензии npm по выражению SPDX, сверка фикстур по каждому элементу, коды 405 и текст 409, откат замены копии ui-kit
+2026-11-03 кандидат в ui-kit: input — рамка токеном outline (border-surface на светлой теме невидим)
+2026-11-03 plan5-final-fix B: «Утро» — блок заказов, рамка полей токеном outline, плотный текст токеном text-dense, линия «сегодня» нейтральная, подтверждение запуска, граница ошибок блока, актор словами, «открыть» решения; lint-design ok contract ok
+2026-11-03 кандидат в ui-kit: dialog — возврат фокуса элементу, открывшему управляемый диалог (Radix фокусирует только DialogTrigger)
+2026-11-03 plan5-acceptance-fix: фокус возвращается открывшему диалог (components/dialog.tsx), «перегруз» в тепловой карте — значок над словом, столбец не уже 3.75rem, прокрутка карты; lint-design ok contract ok
+2026-11-04 design-consult worker-plan6: принято 5, отвергнуто 1; применены предложения 1 (статус очереди отметок в шапке) и 2 (маршрутный лист A4); конфликты 1–3 не применены — таймер и утверждение дня идут по dials владельца 2/2/3 и правилу статуса, яркий акцент тренда противоречит палитре; contract=ok
+2026-11-04 plan6-design: dials экрана рабочего 2/2/3 словом владельца, токен --spacing-touch 3.5rem (56 px); engine=manual audit=ok contract=ok
+2026-11-04 plan6-task6: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task7: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task8: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task8: кандидат в ui-kit: QrCode — SVG-компонент по матрице булевых значений (role=img, aria-label, тихая зона 4 модуля, fill=currentColor, shape-rendering=crispEdges), в ките его нет
+2026-11-04 plan6-task9: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task9: кандидат в ui-kit: QueueStatusBadge — статус очереди отметок (цвет, иконка lucide, подпись через tp) тремя состояниями (всё отправлено, ждёт N, отклонено N)
+2026-11-04 plan6-task10: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task10: кандидат в ui-kit: touch-button — кнопки с высотой касания min-h-touch (56 px) для экрана рабочего (dials 2/2/3); в ките размерной сетки touch нет
+2026-11-04 plan6-task14: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task11: engine=manual audit=ok contract=ok
+2026-11-04 plan6-task12: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task15: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task16: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task17: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task18: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task20: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task21: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task22: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task23: engine=manual audit=ok contract=ok
+2026-11-05 plan6-task24: engine=manual audit=ok contract=ok
+2026-11-28 экран разбора проекта (план 20): engine=manual audit=ok contract=ok
+2026-11-28 экран разбора — форма строки и списки столбцов: engine=manual audit=ok contract=ok
+2026-11-28 экран разбора — ошибка чтения, ссылка «Стр.», подпись «Итог строки»: engine=manual audit=ok contract=ok
+2026-11-29 экран КП и отчёт готовности (план 27): engine=manual audit=ok contract=ok
+2026-11-29 таблица заявок на 390 px и мелкий долг КП (план 28): engine=manual audit=ok contract=ok
+2026-11-30 вкладка «Реквизиты» юрлица цеха (план 29): engine=manual audit=ok contract=ok
+2026-11-30 адрес контрагента на вкладке КП (план 30): engine=manual audit=ok contract=ok
+2026-11-30 долг форм реквизитов и КП, подсказка прокрутки таблицы (план 31): engine=manual audit=ok contract=ok
+2026-11-30 долг вкладки КП: дата выпуска, кеш пояса, совет подтвердить (план 32): engine=manual audit=ok contract=ok
+2026-11-30 устойчивость вкладки КП при ошибке перечитывания и хвосты плана 32 (план 33): engine=manual audit=ok contract=ok
+2026-12-01 экран «Пользователи» и смена своего пароля (план 35): engine=manual audit=ok contract=ok
+2026-12-06 кнопка и диалог обратной связи в кабине и приложении рабочего (план 42, задача 4): engine=manual audit=ok contract=ok
+2026-12-06 отклонённый отзыв — своя карточка на экранах отклонённых (телефон, планшет, мастер), фокус после Esc (план 42, задача 4, ревью): engine=manual audit=ok contract=ok
+2026-12-06 раздел владельца «Обратная связь»: список, фильтр по статусу, смена статуса с заметкой, счётчик новых в навигации (план 42, задача 5): engine=manual audit=ok contract=ok
+2026-12-06 снимок экрана и файлы в окне «Сообщить» (план 44, задача 3): engine=manual audit=ok contract=ok
+2026-12-06 вложения к отзыву через офлайн-очередь (телефон, планшет, мастер) и правки ревью окна «Сообщить» (план 44, задачи 4 и 3): engine=manual audit=ok contract=not-run
+2026-12-06 миниатюры вложений на странице владельца «Обратная связь» (план 44, задача 5): engine=manual audit=ok contract=ok
+2026-12-06 bulat-plan48-task2-setup-checklist: engine=manual audit=ok contract=ok

@@ -1,0 +1,35 @@
+[
+  {
+    "section_id": "00000000-0000-4000-8000-000000000002",
+    "position": 1,
+    "norm_hours": "200.00",
+    "planned_rate": "450.00",
+    "planned_quantity": "10.000",
+    "unit": "т",
+    "planned_start": "2026-11-10",
+    "planned_end": "2026-11-29",
+    "completed_at": null
+  },
+  {
+    "section_id": "00000000-0000-4000-8000-000000000001",
+    "position": 2,
+    "norm_hours": "100.00",
+    "planned_rate": "400.00",
+    "planned_quantity": null,
+    "unit": null,
+    "planned_start": "2026-11-02",
+    "planned_end": "2026-11-13",
+    "completed_at": "2026-11-15T09:00:00+00:00"
+  },
+  {
+    "section_id": "00000000-0000-4000-8000-000000000003",
+    "position": 3,
+    "norm_hours": "80.00",
+    "planned_rate": "380.00",
+    "planned_quantity": null,
+    "unit": null,
+    "planned_start": "2026-11-30",
+    "planned_end": "2026-12-04",
+    "completed_at": null
+  }
+]

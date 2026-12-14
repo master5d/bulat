@@ -1,0 +1,18 @@
+{
+  "statement_id": "00000000-0000-4000-8000-000000000601",
+  "total": 10,
+  "by_rules": 4,
+  "by_agent": 1,
+  "manual": 2,
+  "queue": 1,
+  "proposed": 1,
+  "agent_approved": 1,
+  "shares": {
+    "by_rules": "0.4000",
+    "by_agent": "0.1000",
+    "manual": "0.2000",
+    "queue": "0.1000",
+    "proposed": "0.1000",
+    "agent_approved": "0.1000"
+  }
+}

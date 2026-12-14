@@ -1,0 +1,94 @@
+{
+  "method": "operating_profit_v1",
+  "as_of": "2026-11-23",
+  "month": {
+    "start": "2026-11-01",
+    "end": "2026-11-23",
+    "sources": [
+      "bank",
+      "cash"
+    ],
+    "receipts": "5659889.66",
+    "write_offs": {
+      "consumables": "28715.00",
+      "logistics": "0.00",
+      "materials": "1257335.00",
+      "other_operating": "0.00",
+      "payroll_tax": "0.00",
+      "purchased": "0.00",
+      "rent": "200000.00",
+      "salary": "900228.00",
+      "subcontract": "0.00",
+      "utilities": "93474.17"
+    },
+    "operating_profit": "3180137.49",
+    "equipment": "0.00",
+    "excluded": {
+      "loan": "0.00",
+      "owner": "0.00",
+      "tax": "0.00",
+      "transfer": "0.00"
+    },
+    "unallocated": {
+      "count": 2,
+      "in": "800000.00",
+      "out": "70000.00"
+    },
+    "vat_unknown": 0
+  },
+  "rolling": {
+    "start": "2026-08-24",
+    "end": "2026-11-23",
+    "sources": [
+      "bank",
+      "cash"
+    ],
+    "receipts": "15077066.50",
+    "write_offs": {
+      "consumables": "104115.82",
+      "logistics": "0.00",
+      "materials": "3850021.67",
+      "other_operating": "0.00",
+      "payroll_tax": "839521.00",
+      "purchased": "0.00",
+      "rent": "600000.00",
+      "salary": "2771969.00",
+      "subcontract": "0.00",
+      "utilities": "276160.01"
+    },
+    "operating_profit": "6635279.00",
+    "equipment": "0.00",
+    "excluded": {
+      "loan": "0.00",
+      "owner": "0.00",
+      "tax": "0.00",
+      "transfer": "0.00"
+    },
+    "unallocated": {
+      "count": 2,
+      "in": "800000.00",
+      "out": "70000.00"
+    },
+    "vat_unknown": 0,
+    "per_month": "2211759.67"
+  },
+  "base": {
+    "months": [
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "missing": [
+      "2026-04"
+    ],
+    "sources": [
+      "bank",
+      "cash"
+    ],
+    "without_cash": false,
+    "per_month": "1441915.94"
+  },
+  "comparable": null
+}

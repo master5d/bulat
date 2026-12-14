@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What happens in the shop today, and what is hard, slow or invisible?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should Bulat help? Screens, roles and data involved.
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Who benefits
+      multiple: true
+      options:
+        - Owner
+        - Dispatcher / office
+        - Technologist
+        - Section master
+        - Worker
+        - Agent (automation)
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "number": "00-0412",
+    "title": "Каркас навеса склада",
+    "status": "active",
+    "client": "ООО «Демо-Монтаж»",
+    "price_net": "1250000.00",
+    "estimate_total": "781000.00",
+    "fact_total": "512400.00",
+    "forecast_total": "810700.00",
+    "margin_estimate": "469000.00",
+    "margin_forecast": "439300.00",
+    "going_negative": false,
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Сборка",
+        "state": "in_progress",
+        "overspent": false
+      },
+      {
+        "section_id": "00000000-0000-4000-8000-000000000001",
+        "name": "Заготовка",
+        "state": "done",
+        "overspent": true
+      },
+      {
+        "section_id": "00000000-0000-4000-8000-000000000003",
+        "name": "Покраска",
+        "state": "not_started",
+        "overspent": false
+      }
+    ],
+    "economics_error": null,
+    "ready_by": "2026-11-23",
+    "responsible_name": "demo-dispatcher",
+    "order_type_name": "Опоры навесов"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000102",
+    "number": "00-0415",
+    "title": "Лестничные марши",
+    "status": "active",
+    "client": "ООО «Демо-Строй»",
+    "price_net": "310000.00",
+    "estimate_total": "287500.00",
+    "fact_total": "301900.00",
+    "forecast_total": "322500.00",
+    "margin_estimate": "22500.00",
+    "margin_forecast": "-12500.00",
+    "going_negative": true,
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000001",
+        "name": "Заготовка",
+        "state": "in_progress",
+        "overspent": true
+      }
+    ],
+    "economics_error": null,
+    "ready_by": null,
+    "responsible_name": null,
+    "order_type_name": null
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000103",
+    "number": "00-0418",
+    "title": "Ограждение площадки",
+    "status": "active",
+    "client": "ИП Демо",
+    "price_net": "96000.00",
+    "estimate_total": null,
+    "fact_total": null,
+    "forecast_total": null,
+    "margin_estimate": null,
+    "margin_forecast": null,
+    "going_negative": false,
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000003",
+        "name": "Покраска",
+        "state": null,
+        "overspent": false
+      }
+    ],
+    "economics_error": "no_effective_rate",
+    "ready_by": null,
+    "responsible_name": null,
+    "order_type_name": null
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000104",
+    "number": "00-0420",
+    "title": "Фермы перекрытия",
+    "status": "draft",
+    "client": "ООО «Демо-Монтаж»",
+    "price_net": "2140000.00",
+    "estimate_total": "0.00",
+    "fact_total": null,
+    "forecast_total": "0.00",
+    "margin_estimate": "2140000.00",
+    "margin_forecast": "2140000.00",
+    "going_negative": false,
+    "sections": [],
+    "economics_error": null,
+    "ready_by": null,
+    "responsible_name": null,
+    "order_type_name": null
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000105",
+    "number": "00-0398",
+    "title": "Площадка обслуживания",
+    "status": "closed",
+    "client": "ООО «Демо-Строй»",
+    "price_net": "480000.00",
+    "estimate_total": "355000.00",
+    "fact_total": "362800.00",
+    "forecast_total": "362800.00",
+    "margin_estimate": "125000.00",
+    "margin_forecast": "117200.00",
+    "going_negative": false,
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000001",
+        "name": "Заготовка",
+        "state": "done",
+        "overspent": true
+      }
+    ],
+    "economics_error": null,
+    "ready_by": null,
+    "responsible_name": null,
+    "order_type_name": null
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000106",
+    "number": "00-0401",
+    "title": "Козырёк входа",
+    "status": "closed",
+    "client": "ИП Демо",
+    "price_net": "64000.00",
+    "estimate_total": "41000.00",
+    "fact_total": "39500.00",
+    "forecast_total": "39500.00",
+    "margin_estimate": "23000.00",
+    "margin_forecast": "24500.00",
+    "going_negative": false,
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000002",
+        "name": "Сборка",
+        "state": "done",
+        "overspent": false
+      }
+    ],
+    "economics_error": null,
+    "ready_by": null,
+    "responsible_name": null,
+    "order_type_name": null
+  }
+]

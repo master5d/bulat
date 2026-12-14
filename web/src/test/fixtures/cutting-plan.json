@@ -1,0 +1,346 @@
+{
+  "parts": 6,
+  "fingerprint": "b9cf5e70f92c41fca615e20c3e630689a5a86aae6416066747c296d99250015b",
+  "summary": [
+    {
+      "group": "Труба 140x140x5",
+      "standard": "ГОСТ 30245-2003",
+      "steel": "С355",
+      "plate": false,
+      "parts": 4,
+      "length_mm": 35600,
+      "net_kg": "736.57"
+    },
+    {
+      "group": "Швеллер 20П",
+      "standard": "ГОСТ 8240-97",
+      "steel": "С255",
+      "plate": false,
+      "parts": 4,
+      "length_mm": 23940,
+      "net_kg": "440.50"
+    },
+    {
+      "group": "Лист 20",
+      "standard": "ГОСТ 19903-2015",
+      "steel": "С355",
+      "plate": true,
+      "parts": 4,
+      "length_mm": 0,
+      "net_kg": "100.48"
+    }
+  ],
+  "plan": {
+    "fingerprint": "b9cf5e70f92c41fca615e20c3e630689a5a86aae6416066747c296d99250015b",
+    "computed_at": "2026-11-18T10:00:00+00:00",
+    "stale": false,
+    "data": {
+      "summary": [
+        {
+          "group": "Труба 140x140x5",
+          "standard": "ГОСТ 30245-2003",
+          "steel": "С355",
+          "plate": false,
+          "parts": 4,
+          "length_mm": 35600,
+          "net_kg": "736.57"
+        },
+        {
+          "group": "Швеллер 20П",
+          "standard": "ГОСТ 8240-97",
+          "steel": "С255",
+          "plate": false,
+          "parts": 4,
+          "length_mm": 23940,
+          "net_kg": "440.50"
+        },
+        {
+          "group": "Лист 20",
+          "standard": "ГОСТ 19903-2015",
+          "steel": "С355",
+          "plate": true,
+          "parts": 4,
+          "length_mm": 0,
+          "net_kg": "100.48"
+        }
+      ],
+      "variants": [
+        {
+          "key": "no_splice",
+          "net_kg": "1177.07",
+          "purchased_kg": "1434.73",
+          "waste_kg": "257.66",
+          "waste_pct": "18.0",
+          "splices": 1,
+          "bars": 6,
+          "plate_kg": "103.49",
+          "cost": "155664.67",
+          "cost_complete": true,
+          "uncuttable": [],
+          "groups": [
+            {
+              "group": "Труба 140x140x5",
+              "standard": "ГОСТ 30245-2003",
+              "steel": "С355",
+              "bars_by_stock": {
+                "12000": 4
+              },
+              "net_kg": "736.57",
+              "purchased_kg": "993.13",
+              "waste_kg": "256.56",
+              "splices": 1,
+              "cost": "104278.65",
+              "method": "optimal",
+              "lower_bound_bars": 3,
+              "uncuttable": [],
+              "bars": [
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 397,
+                  "pieces": [
+                    {
+                      "position": 1,
+                      "length_mm": 11600,
+                      "part": 1
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 2894,
+                  "pieces": [
+                    {
+                      "position": 2,
+                      "length_mm": 8400,
+                      "part": 0
+                    },
+                    {
+                      "position": 1,
+                      "length_mm": 700,
+                      "part": 2
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 4547,
+                  "pieces": [
+                    {
+                      "position": 3,
+                      "length_mm": 7450,
+                      "part": 0
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 4547,
+                  "pieces": [
+                    {
+                      "position": 3,
+                      "length_mm": 7450,
+                      "part": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "Швеллер 20П",
+              "standard": "ГОСТ 8240-97",
+              "steel": "С255",
+              "bars_by_stock": {
+                "12000": 2
+              },
+              "net_kg": "440.50",
+              "purchased_kg": "441.60",
+              "waste_kg": "1.10",
+              "splices": 0,
+              "cost": "39744.00",
+              "method": "optimal",
+              "lower_bound_bars": 2,
+              "uncuttable": [],
+              "bars": [
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 24,
+                  "pieces": [
+                    {
+                      "position": 4,
+                      "length_mm": 6020,
+                      "part": 0
+                    },
+                    {
+                      "position": 5,
+                      "length_mm": 5950,
+                      "part": 0
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 24,
+                  "pieces": [
+                    {
+                      "position": 4,
+                      "length_mm": 6020,
+                      "part": 0
+                    },
+                    {
+                      "position": 5,
+                      "length_mm": 5950,
+                      "part": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "splice",
+          "net_kg": "1177.07",
+          "purchased_kg": "1186.45",
+          "waste_kg": "9.38",
+          "waste_pct": "0.8",
+          "splices": 2,
+          "bars": 5,
+          "plate_kg": "103.49",
+          "cost": "131095.27",
+          "cost_complete": true,
+          "uncuttable": [],
+          "groups": [
+            {
+              "group": "Труба 140x140x5",
+              "standard": "ГОСТ 30245-2003",
+              "steel": "С355",
+              "bars_by_stock": {
+                "12000": 3
+              },
+              "net_kg": "736.57",
+              "purchased_kg": "744.85",
+              "waste_kg": "8.28",
+              "splices": 2,
+              "cost": "78209.25",
+              "method": "optimal",
+              "lower_bound_bars": 3,
+              "uncuttable": [],
+              "bars": [
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 0,
+                  "pieces": [
+                    {
+                      "position": 2,
+                      "length_mm": 8400,
+                      "part": 0
+                    },
+                    {
+                      "position": 3,
+                      "length_mm": 3597,
+                      "part": 2
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 0,
+                  "pieces": [
+                    {
+                      "position": 3,
+                      "length_mm": 7450,
+                      "part": 0
+                    },
+                    {
+                      "position": 1,
+                      "length_mm": 4546,
+                      "part": 1
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 387,
+                  "pieces": [
+                    {
+                      "position": 1,
+                      "length_mm": 7754,
+                      "part": 2
+                    },
+                    {
+                      "position": 3,
+                      "length_mm": 3853,
+                      "part": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "Швеллер 20П",
+              "standard": "ГОСТ 8240-97",
+              "steel": "С255",
+              "bars_by_stock": {
+                "12000": 2
+              },
+              "net_kg": "440.50",
+              "purchased_kg": "441.60",
+              "waste_kg": "1.10",
+              "splices": 0,
+              "cost": "39744.00",
+              "method": "optimal",
+              "lower_bound_bars": 2,
+              "uncuttable": [],
+              "bars": [
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 24,
+                  "pieces": [
+                    {
+                      "position": 4,
+                      "length_mm": 6020,
+                      "part": 0
+                    },
+                    {
+                      "position": 5,
+                      "length_mm": 5950,
+                      "part": 0
+                    }
+                  ]
+                },
+                {
+                  "stock_mm": 12000,
+                  "remnant_mm": 24,
+                  "pieces": [
+                    {
+                      "position": 4,
+                      "length_mm": 6020,
+                      "part": 0
+                    },
+                    {
+                      "position": 5,
+                      "length_mm": 5950,
+                      "part": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "flat": {
+        "allowance_pct": "3",
+        "rolled_kg": "1212.38",
+        "plate_kg": "103.49",
+        "cost": "130637.17",
+        "cost_complete": true
+      },
+      "recommended": "splice",
+      "recommended_by": "cost"
+    }
+  },
+  "applied": null,
+  "manual_materials": false,
+  "proposed": false
+}

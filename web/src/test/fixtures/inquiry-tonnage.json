@@ -1,0 +1,439 @@
+{
+  "inquiry": {
+    "id": "0dfa03ff-1d7c-417f-8935-8e71fbb1a778",
+    "number": "ДЕМО-15-1",
+    "inquiry_date": "2026-11-23",
+    "client_name": "Демо-клиент",
+    "counterparty_id": null,
+    "legal_entity_id": null,
+    "title": "Опоры навеса",
+    "reply_due": "2026-11-26",
+    "note": "Демо-заявка по ведомости",
+    "status": "review",
+    "load_factor": "1.0375",
+    "urgency_factor": "1.0000",
+    "metal_mode": "customer",
+    "metal_variant": "splice",
+    "metal_manual_amount": null,
+    "revision": 4,
+    "last_edited_by": "human:test",
+    "submitted_by": "human:test",
+    "submitted_at": "2026-11-24T15:34:34.304319+00:00",
+    "review_note": null,
+    "confirmed_by": null,
+    "confirmed_at": null,
+    "confirmed_fingerprint": null,
+    "outcome": null,
+    "outcome_reason": null,
+    "outcome_at": null,
+    "order_id": null
+  },
+  "status": "review",
+  "review": {
+    "submitted_by": "human:test",
+    "submitted_at": "2026-11-24T15:34:34.304319+00:00",
+    "review_note": null,
+    "confirmed_by": null,
+    "confirmed_at": null,
+    "last_edited_by": "human:test"
+  },
+  "references_changed": false,
+  "positions": [
+    {
+      "marks": [
+        "ОП1",
+        "ОП2"
+      ],
+      "title": "Стойки",
+      "mass_t": null,
+      "method": "tonnage",
+      "class_name": "Класс А",
+      "mass_source": "parts",
+      "product_type": "Опоры",
+      "alt_class_name": "Класс Б"
+    },
+    {
+      "marks": [
+        "СВ1"
+      ],
+      "title": "Связи",
+      "mass_t": null,
+      "method": "tonnage",
+      "class_name": "Класс А",
+      "mass_source": "parts",
+      "product_type": "Опоры",
+      "alt_class_name": null
+    }
+  ],
+  "position_facts": [
+    {
+      "index": 1,
+      "mass_t": "0.602",
+      "marks": 2,
+      "pieces": 3,
+      "pieces_per_t": "5.0",
+      "mark_mass_min_t": "0.174",
+      "mark_mass_max_t": "0.428"
+    },
+    {
+      "index": 2,
+      "mass_t": "0.246",
+      "marks": 1,
+      "pieces": 2,
+      "pieces_per_t": "8.1",
+      "mark_mass_min_t": "0.246",
+      "mark_mass_max_t": "0.246"
+    }
+  ],
+  "other_lines": [
+    {
+      "kind": "logistics",
+      "note": "Перевозка опор",
+      "amount": "3500.00"
+    },
+    {
+      "kind": "purchased",
+      "note": "Комплект крепежа",
+      "amount": "1800.00"
+    }
+  ],
+  "quote": {
+    "positions": [
+      {
+        "index": 1,
+        "lines": [
+          {
+            "label": "tonnage",
+            "origin": "reference",
+            "base_min": "25284.00",
+            "base_max": "32809.00",
+            "amount_min": "26232.15",
+            "amount_max": "34039.34",
+            "factored": true,
+            "missing": null
+          }
+        ],
+        "total_min": "26232.15",
+        "total_max": "34039.34",
+        "comparisons": []
+      },
+      {
+        "index": 2,
+        "lines": [
+          {
+            "label": "tonnage",
+            "origin": "reference",
+            "base_min": "10332.00",
+            "base_max": "10332.00",
+            "amount_min": "10719.45",
+            "amount_max": "10719.45",
+            "factored": true,
+            "missing": null
+          }
+        ],
+        "total_min": "10719.45",
+        "total_max": "10719.45",
+        "comparisons": []
+      }
+    ],
+    "work": [
+      {
+        "label": "splices",
+        "origin": "reference",
+        "base_min": "1500.00",
+        "base_max": "1500.00",
+        "amount_min": "1556.25",
+        "amount_max": "1556.25",
+        "factored": true,
+        "missing": null
+      }
+    ],
+    "metal": [
+      {
+        "label": "metal_parts",
+        "origin": "reference",
+        "base_min": "0.00",
+        "base_max": "0.00",
+        "amount_min": "0.00",
+        "amount_max": "0.00",
+        "factored": false,
+        "missing": null
+      }
+    ],
+    "metal_total": "0.00",
+    "other": [
+      {
+        "label": "other",
+        "origin": "manual",
+        "base_min": "3500.00",
+        "base_max": "3500.00",
+        "amount_min": "3500.00",
+        "amount_max": "3500.00",
+        "factored": false,
+        "missing": null
+      },
+      {
+        "label": "other",
+        "origin": "manual",
+        "base_min": "1800.00",
+        "base_max": "1800.00",
+        "amount_min": "1800.00",
+        "amount_max": "1800.00",
+        "factored": false,
+        "missing": null
+      }
+    ],
+    "work_base_min": "37116.00",
+    "work_base_max": "44641.00",
+    "work_min": "38507.85",
+    "work_max": "46315.04",
+    "total_min": "43807.85",
+    "total_max": "51615.04",
+    "provenance_min": {
+      "reference": "38507.85",
+      "program": "0.00",
+      "expert": "0.00",
+      "manual": "5300.00"
+    },
+    "provenance_max": {
+      "reference": "46315.04",
+      "program": "0.00",
+      "expert": "0.00",
+      "manual": "5300.00"
+    },
+    "complete": true
+  },
+  "fingerprint": "8dff95889c52848000a76be92e73f2766e0cc27b7a2c05243751c56a18016cdd",
+  "references": {
+    "tariffs": {
+      "Опоры": {
+        "Класс А": "42000.00",
+        "Класс Б": "54500.00"
+      }
+    },
+    "operations": {}
+  },
+  "metal": {
+    "mode": "customer",
+    "variant": "splice",
+    "markup": "0.0000",
+    "flat_allowance": "0.03",
+    "parts": 3,
+    "manual_amount": null,
+    "km_waste": "0.0500",
+    "elements": [],
+    "elements_purchase": null,
+    "plan": {
+      "stale": false,
+      "computed_at": "2026-11-24T15:34:34.012920+00:00",
+      "variants": [
+        {
+          "key": "no_splice",
+          "bars": 4,
+          "cost": "105779.70",
+          "groups": [
+            {
+              "bars": [
+                {
+                  "pieces": [
+                    {
+                      "part": 1,
+                      "position": 1,
+                      "length_mm": 11600
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 397
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 2,
+                      "length_mm": 8400
+                    },
+                    {
+                      "part": 2,
+                      "position": 1,
+                      "length_mm": 700
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 2894
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 2,
+                      "length_mm": 8400
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 3597
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 3,
+                      "length_mm": 5950
+                    },
+                    {
+                      "part": 0,
+                      "position": 3,
+                      "length_mm": 5950
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 94
+                }
+              ],
+              "cost": "104279.70",
+              "group": "Труба 140x140x5",
+              "steel": "С355",
+              "method": "optimal",
+              "net_kg": "848.31",
+              "splices": 1,
+              "standard": "ГОСТ 30245-2003",
+              "waste_kg": "144.83",
+              "uncuttable": [],
+              "purchased_kg": "993.14",
+              "bars_by_stock": {
+                "12000": 4
+              },
+              "lower_bound_bars": 4
+            }
+          ],
+          "net_kg": "848.31",
+          "splices": 1,
+          "plate_kg": "0.00",
+          "waste_kg": "144.83",
+          "waste_pct": "14.6",
+          "uncuttable": [],
+          "purchased_kg": "993.14",
+          "cost_complete": true
+        },
+        {
+          "key": "splice",
+          "bars": 4,
+          "cost": "105779.70",
+          "groups": [
+            {
+              "bars": [
+                {
+                  "pieces": [
+                    {
+                      "part": 1,
+                      "position": 1,
+                      "length_mm": 11600
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 397
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 2,
+                      "length_mm": 8400
+                    },
+                    {
+                      "part": 2,
+                      "position": 1,
+                      "length_mm": 700
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 2894
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 2,
+                      "length_mm": 8400
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 3597
+                },
+                {
+                  "pieces": [
+                    {
+                      "part": 0,
+                      "position": 3,
+                      "length_mm": 5950
+                    },
+                    {
+                      "part": 0,
+                      "position": 3,
+                      "length_mm": 5950
+                    }
+                  ],
+                  "stock_mm": 12000,
+                  "remnant_mm": 94
+                }
+              ],
+              "cost": "104279.70",
+              "group": "Труба 140x140x5",
+              "steel": "С355",
+              "method": "optimal",
+              "net_kg": "848.31",
+              "splices": 1,
+              "standard": "ГОСТ 30245-2003",
+              "waste_kg": "144.83",
+              "uncuttable": [],
+              "purchased_kg": "993.14",
+              "bars_by_stock": {
+                "12000": 4
+              },
+              "lower_bound_bars": 4
+            }
+          ],
+          "net_kg": "848.31",
+          "splices": 1,
+          "plate_kg": "0.00",
+          "waste_kg": "144.83",
+          "waste_pct": "14.6",
+          "uncuttable": [],
+          "purchased_kg": "993.14",
+          "cost_complete": true
+        }
+      ]
+    },
+    "need": [
+      {
+        "kind": "rolled",
+        "profile": "Труба 140x140x5",
+        "standard": "ГОСТ 30245-2003",
+        "steel": "С355",
+        "bars_by_stock": {
+          "12000": 4
+        },
+        "purchased_kg": "993.14"
+      }
+    ],
+    "need_total_t": "0.993",
+    "unassigned_marks": []
+  },
+  "unassigned_marks": [],
+  "marks": [
+    {
+      "mark": "ОП1",
+      "mass_t": "0.428",
+      "pieces": 2
+    },
+    {
+      "mark": "ОП2",
+      "mass_t": "0.174",
+      "pieces": 1
+    },
+    {
+      "mark": "СВ1",
+      "mass_t": "0.246",
+      "pieces": 2
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000301",
+    "name": "ООО «Демо-Металл»",
+    "tax_id": "0012345000",
+    "tax_branch_code": "001601001",
+    "vat_mode": "vat",
+    "archived_at": null,
+    "requisites": {}
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000302",
+    "name": "ООО «Демо-Цех»",
+    "tax_id": "0012345105",
+    "tax_branch_code": "001601001",
+    "vat_mode": "usn",
+    "archived_at": null,
+    "requisites": {}
+  }
+]

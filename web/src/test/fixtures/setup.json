@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {"key": "shop", "done": true, "count": null, "missing": []},
+    {"key": "requisites", "done": false, "count": null, "missing": ["legal_entity_none"]},
+    {"key": "sections", "done": true, "count": 1, "missing": []},
+    {"key": "workers", "done": false, "count": 0, "missing": ["workers_empty"]},
+    {"key": "pricing", "done": false, "count": null, "missing": ["tariffs_empty", "operations_empty", "material_rules_empty"]},
+    {"key": "coefficients", "done": false, "count": null, "missing": ["coefficients_empty"]},
+    {"key": "access", "done": false, "count": null, "missing": ["access_empty"]}
+  ],
+  "done": 2,
+  "total": 7,
+  "complete": false
+}

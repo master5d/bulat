@@ -1,0 +1,96 @@
+{
+  "price_net": "1250000.00",
+  "sections": [
+    {
+      "section_id": "00000000-0000-4000-8000-000000000002",
+      "state": "in_progress",
+      "readiness": "0.4000",
+      "method": "extrapolated",
+      "estimate": {
+        "wages": "90000.00",
+        "charges": "27000.00",
+        "overhead": "45000.00",
+        "total": "162000.00"
+      },
+      "fact": {
+        "wages": "41000.00",
+        "charges": "12300.00",
+        "overhead": "20500.00",
+        "total": "73800.00"
+      },
+      "forecast": {
+        "wages": "102500.00",
+        "charges": "30750.00",
+        "overhead": "51250.00",
+        "total": "184500.00"
+      }
+    },
+    {
+      "section_id": "00000000-0000-4000-8000-000000000001",
+      "state": "done",
+      "readiness": "1.0000",
+      "method": "done",
+      "estimate": {
+        "wages": "40000.00",
+        "charges": "12000.00",
+        "overhead": "20000.00",
+        "total": "72000.00"
+      },
+      "fact": {
+        "wages": "44000.00",
+        "charges": "13200.00",
+        "overhead": "22000.00",
+        "total": "79200.00"
+      },
+      "forecast": {
+        "wages": "44000.00",
+        "charges": "13200.00",
+        "overhead": "22000.00",
+        "total": "79200.00"
+      }
+    },
+    {
+      "section_id": "00000000-0000-4000-8000-000000000003",
+      "state": "not_started",
+      "readiness": "0.0000",
+      "method": "estimate",
+      "estimate": {
+        "wages": "30400.00",
+        "charges": "9120.00",
+        "overhead": "15200.00",
+        "total": "54720.00"
+      },
+      "fact": null,
+      "forecast": {
+        "wages": "30400.00",
+        "charges": "9120.00",
+        "overhead": "15200.00",
+        "total": "54720.00"
+      }
+    }
+  ],
+  "costs_estimate": {
+    "materials": "420000.00",
+    "purchased": "26000.00",
+    "subcontract": "31000.00",
+    "logistics": "15280.00"
+  },
+  "costs_fact": {
+    "materials": "359400.00",
+    "purchased": "0.00",
+    "subcontract": "0.00",
+    "logistics": "0.00"
+  },
+  "costs_forecast": {
+    "materials": "420000.00",
+    "purchased": "26000.00",
+    "subcontract": "31000.00",
+    "logistics": "15280.00"
+  },
+  "estimate_total": "781000.00",
+  "fact_total": "512400.00",
+  "forecast_total": "810700.00",
+  "margin_estimate": "469000.00",
+  "margin_fact": "737600.00",
+  "margin_forecast": "439300.00"
+}

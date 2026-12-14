@@ -1,0 +1,10 @@
+Bulat
+Copyright (c) 2026 the Bulat authors
+
+Bulat is licensed under the MIT License (see LICENSE).
+
+The vendored copy of @desops/ui-kit in web/vendor/desops-ui-kit comes from the
+same authors and is included under the same MIT License.
+
+Third-party components keep their own licenses. Their list is the SBOM built
+from uv.lock and web/package-lock.json (see docs/sbom.md and docs/sbom-native.md).

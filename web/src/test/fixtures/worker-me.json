@@ -1,0 +1,20 @@
+{
+  "kind": "worker",
+  "worker": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "full_name": "Демо-Алексеев И.И.",
+    "personnel_no": "00-001",
+    "section_id": "00000000-0000-4000-8000-000000000001",
+    "scheme": "hourly"
+  },
+  "tablet": null,
+  "today": "2026-11-23",
+  "timezone": "Europe/Moscow",
+  "sections": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "S-1",
+      "position": 1
+    }
+  ]
+}

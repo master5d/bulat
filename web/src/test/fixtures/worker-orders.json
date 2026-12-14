@@ -1,0 +1,19 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "number": "F-1",
+    "title": "Ферма Ф-1",
+    "mass_t": "12.500",
+    "status": "active",
+    "sections": [
+      {
+        "section_id": "00000000-0000-4000-8000-000000000001",
+        "name": "S-1",
+        "position": 1,
+        "unit": "т",
+        "planned_quantity": "10.500",
+        "completed": false
+      }
+    ]
+  }
+]

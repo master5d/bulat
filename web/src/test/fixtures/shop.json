@@ -1,0 +1,10 @@
+{
+  "name": "Демо-цех",
+  "timezone": "Europe/Moscow",
+  "country": "ru",
+  "currency": "RUB",
+  "unpaid_breaks": [["12:00", "13:00"]],
+  "shift_start": null,
+  "started_on": "2026-10-01",
+  "decision_ttl_days": 30
+}

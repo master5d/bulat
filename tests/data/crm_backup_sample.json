@@ -1,0 +1,288 @@
+{
+  "schema": 2,
+  "nextNumber": 10,
+  "deals": [
+    {
+      "id": "demo-deal-1",
+      "number": 1,
+      "title": "Тест-Изделие-1",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Рама",
+      "stage": "new",
+      "owner": "Никс Маяков",
+      "note": "Тест-Заметка-1",
+      "amount": "1234.50",
+      "due": null,
+      "payments": [
+        {
+          "id": "demo-payment-1",
+          "name": "Тест-Этап-1",
+          "amount": "1234.50",
+          "due": "2026-12-20",
+          "receipts": [
+            {
+              "id": "demo-receipt-1",
+              "amount": "400.25",
+              "date": "2026-12-18",
+              "note": "Тест-Частичная оплата"
+            }
+          ]
+        }
+      ],
+      "materials": [],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "text": "Тест-Запись истории"
+        }
+      ]
+    },
+    {
+      "id": "demo-deal-2",
+      "number": 2,
+      "title": "Тест-Изделие-2",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Опора",
+      "stage": "calc",
+      "owner": "Н. Маяков",
+      "note": "Тест-Заметка-2",
+      "amount": 1234.50,
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-3",
+      "number": 3,
+      "title": "Тест-Изделие-3",
+      "client": "Тест-Цех",
+      "customerId": "demo-missing",
+      "orderType": "Тест-Каркас",
+      "stage": "approval",
+      "owner": "Вега Кленова",
+      "note": "Тест-Заметка-3",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-4",
+      "number": 4,
+      "title": "Тест-Изделие-4",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Секция",
+      "stage": "prep",
+      "owner": "Никс Маяков",
+      "note": "Тест-Заметка-4",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [
+        {
+          "id": "demo-payment-3",
+          "name": "Тест-Этап-3",
+          "amount": "760.10",
+          "due": "2026-12-24",
+          "receipts": [
+            {
+              "id": "demo-receipt-3",
+              "amount": "760.10",
+              "date": "2026-12-21",
+              "note": "Тест-Оплата заказа"
+            }
+          ]
+        }
+      ],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-5",
+      "number": 5,
+      "title": "Тест-Изделие-5",
+      "client": "Заказчик-2",
+      "customerId": "demo-customer-2",
+      "orderType": "Тест-Рама",
+      "stage": "work",
+      "owner": "Н. Маяков",
+      "note": "Тест-Заметка-5",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-6",
+      "number": 6,
+      "title": "Тест-Изделие-6",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Опора",
+      "stage": "done",
+      "owner": "Вега Кленова",
+      "note": "Тест-Заметка-6",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-7",
+      "number": 7,
+      "title": "Тест-Изделие-7",
+      "client": "Заказчик-3",
+      "customerId": "demo-customer-3",
+      "orderType": "Тест-Каркас",
+      "stage": "closed",
+      "owner": "Никс Маяков",
+      "note": "Тест-Заметка-7",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-8",
+      "number": 8,
+      "title": "Тест-Изделие-8",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Секция",
+      "stage": "declined",
+      "owner": "Н. Маяков",
+      "note": "Тест-Заметка-8",
+      "amount": "760.10",
+      "due": "2026-12-24",
+      "payments": [],
+      "materials": [],
+      "history": []
+    },
+    {
+      "id": "demo-deal-9",
+      "number": 9,
+      "title": "Тест-Изделие-9",
+      "client": "Заказчик-1",
+      "customerId": "demo-customer-1",
+      "orderType": "Тест-Рама",
+      "stage": "closed",
+      "owner": "Вега Кленова",
+      "note": "Тест-Заметка-9",
+      "amount": "940.00",
+      "due": "2026-12-24",
+      "payments": [
+        {
+          "id": "demo-payment-2",
+          "name": "Тест-Этап-2",
+          "amount": 600,
+          "due": null,
+          "receipts": [
+            {
+              "id": "demo-receipt-2",
+              "amount": 600,
+              "date": "2026-12-19",
+              "note": "Тест-Полная оплата этапа"
+            }
+          ]
+        }
+      ],
+      "materials": [
+        {
+          "id": "demo-line-1",
+          "materialId": "demo-catalog-1",
+          "name": "Тест-Лист",
+          "source": "client",
+          "unit": "кг",
+          "need": "8.125",
+          "issued": "8.125",
+          "used": 7,
+          "returned": "1.125"
+        },
+        {
+          "id": "demo-line-2",
+          "materialId": "demo-catalog-2",
+          "name": "",
+          "source": "stock",
+          "unit": "м",
+          "need": "2.500",
+          "issued": "2.500",
+          "used": 0,
+          "returned": 0
+        },
+        {
+          "id": "demo-line-3",
+          "materialId": "demo-catalog-2",
+          "name": "Тест-Резерв",
+          "source": "stock",
+          "unit": "м",
+          "need": 0,
+          "issued": 0,
+          "used": 0,
+          "returned": 0
+        }
+      ],
+      "history": []
+    }
+  ],
+  "customers": [
+    {
+      "id": "demo-customer-1",
+      "name": "Заказчик-1",
+      "contact": "Тест-Контакт-1",
+      "phone": "+0 000 000 00 01",
+      "inn": "0000000000",
+      "note": "Тест-Примечание-1",
+      "archived": false
+    },
+    {
+      "id": "demo-customer-2",
+      "name": "Заказчик-2",
+      "contact": "Тест-Контакт-2",
+      "phone": "",
+      "inn": "",
+      "note": "Тест-Примечание-2",
+      "archived": false
+    },
+    {
+      "id": "demo-customer-3",
+      "name": "Заказчик-3",
+      "contact": "Тест-Контакт-3",
+      "phone": "+0 000 000 00 03",
+      "inn": "",
+      "note": "Тест-Примечание-3",
+      "archived": true
+    },
+    {
+      "id": "demo-customer-4",
+      "name": "Заказчик-4",
+      "contact": "Тест-Контакт-4",
+      "phone": "+0 000 000 00 04",
+      "inn": "",
+      "note": "Тест-Примечание-4",
+      "archived": true
+    }
+  ],
+  "materialCatalog": [
+    {
+      "id": "demo-catalog-1",
+      "name": "Тест-Лист",
+      "unit": "кг",
+      "note": "",
+      "archived": false
+    },
+    {
+      "id": "demo-catalog-2",
+      "name": "Тест-Профиль",
+      "unit": "м",
+      "note": "",
+      "archived": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[project]
+name = "bulat"
+version = "0.1.0"
+description = "Булат — управление производством цеха металлоконструкций"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.13",
+    "cadquery-ocp-novtk==7.9.3.1.1",
+    "fastapi>=0.162.0",
+    "openpyxl>=3.1.5",
+    "ortools>=9.10",
+    "packaging>=26.3",
+    "pdfplumber>=0.11.11",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.2",
+    "pypdfium2>=5.15.2",
+    "python-multipart>=0.0.33",
+    "reportlab>=5.1",
+    "sqlalchemy>=2.0",
+    "tzdata>=2026.6",
+    "uvicorn>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+bulat = "bulat.cli:main"
+
+[dependency-groups]
+dev = [
+    "cadquery>=2.8.0",
+    "httpx2>=2.16.0",
+    "pgserver==0.1.4",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Кэш pytest выключен: каталог .pytest_cache, созданный песочницей исполнителя, недоступен остальным.
+addopts = "-p no:cacheprovider"
+
+[tool.uv]
+# numpy 2.3 и новее требуют SSE4.2 и AVX: на процессоре цеха (AMD A4-3400, без SSSE3/SSE4/AVX) `import numpy` падает с SIGILL.
+# numpy приходит транзитивно через ortools и pandas; 2.2.x проверен на машине цеха 2026-12-04 (ortools, pandas, bulat.api).
+constraint-dependencies = ["numpy<2.3"]

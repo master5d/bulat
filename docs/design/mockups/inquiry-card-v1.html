@@ -1,0 +1,240 @@
+<title>Булат: карточка заявки</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Раскладка: кабина Булата (DESIGN.md, dials 2/2/7) — светлая мастерская, одна тема; три варианта карточки, список и состояния переключаются вкладками. */
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --line:#e6e5e1; --ink:#0b0b0b; --ink2:#52514e; --outline:#8a8984;
+  --accent:#2a78d6; --on-accent:#ffffff; --hover:#cde2fb; --seq2:#9ec5f4; --seq6:#184f95;
+  --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+  --sans:"Segoe UI",system-ui,-apple-system,sans-serif; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);padding-block:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:18px;font-weight:600;margin:0}
+h2{font-size:14px;font-weight:600;margin:0}
+h3{font-size:13px;font-weight:600;margin:0;color:var(--ink2)}
+p{margin:0}
+.note{color:var(--ink2);font-size:13px;max-width:78ch}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.head .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--outline);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[disabled]{color:var(--ink2);border-color:var(--line);cursor:default}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{height:32px;padding:0 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--ink2);font-weight:500}
+td.wrapc{white-space:normal;min-width:180px;padding-block:4px}
+.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr.total td{font-weight:600;border-bottom:0}
+tr.sub td{color:var(--ink2)}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
+.dot{width:14px;height:14px;flex:none}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--outline);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;min-height:30px;padding:4px 12px;white-space:nowrap;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:13px}
+.kv dt{color:var(--ink2)} .kv dd{margin:0;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kv .sum{font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.price{font:600 20px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.price small{font:13px var(--sans);color:var(--ink2);font-weight:400}
+.prov{display:flex;height:12px;border:1px solid var(--outline);border-radius:3px;overflow:hidden}
+.prov i{display:block;min-width:0}
+.f-reference{background:var(--accent)} .f-program{background:var(--seq6)} .f-expert{background:var(--seq2)}
+.f-manual{background:repeating-linear-gradient(135deg,var(--panel) 0 4px,var(--outline) 4px 6px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.warnline{display:flex;gap:8px;align-items:flex-start;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.side{position:sticky;top:12px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.strip{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.inner{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.inner button{font:inherit;font-size:13px;background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;color:var(--ink2);cursor:pointer}
+.inner button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.signs{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}
+.signs b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.field{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.inp{display:inline-block;min-width:56px;height:28px;line-height:26px;padding:0 8px;border:1px solid var(--outline);border-radius:6px;font-family:var(--mono);text-align:right;background:var(--panel)}
+a{color:var(--accent)}
+</style>
+<div class="wrap">
+  <div class="stack">
+    <h1>Раздел «Заявки» и карточка заявки — три варианта раскладки</h1>
+    <p class="note">Цифры — ответы API демо-цеха от 24.11.2026 по двум демо-заявкам; цены и названия вымышленные. Признаки позиции (марок, деталей, деталей на тонну) посчитаны из ведомости вручную: API их пока не отдаёт. Кнопки действий ничего не делают — это макет раскладки. Выбери вариант A, B или C; детали можно смешивать.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Варианты макета">
+    <button role="tab" aria-selected="true" data-v="A">A. Сверху вниз</button>
+    <button role="tab" aria-selected="false" data-v="B">B. Итог всегда справа</button>
+    <button role="tab" aria-selected="false" data-v="C">C. Вкладки</button>
+    <button role="tab" aria-selected="false" data-v="L">Список заявок</button>
+    <button role="tab" aria-selected="false" data-v="S">Состояния</button>
+  </div>
+  <p class="note" id="about"></p>
+  <div class="head" id="pick"><span class="small muted">Заявка в макете:</span><span class="seg" role="group" aria-label="Демо-заявка"><button type="button" data-inq="kmd" aria-pressed="true">Комплект КМД, по тоннажу</button><button type="button" data-inq="batch" aria-pressed="false">Партия деталей, по операциям</button></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+const ORIGIN={reference:"справочник",program:"программа станка",expert:"экспертно",manual:"вручную"};
+const D={
+ kmd:{number:"ДЕМО-ЗАЯВКА-КМД",title:"Демо-склад 18 × 36 м (вымышленный объект)",client:"Клиент Демо-1",date:"01.11.2026",due:"не задан",
+  status:["info","на проверке"],sent:"отправлена 24.11.2026, автор правки — демо-команда",
+  load:"1,03",urgency:"1,00",workBase:[620726.80,734332.00],work:[639348.61,756361.96],metal:0,other:11111.50,total:[650460.11,767473.46],
+  prov:{reference:756361.96,program:0,expert:0,manual:11111.50},
+  positions:[
+   {title:"Рамы склада Демо",method:"по тоннажу",mass:"13,485 т",massSrc:"из ведомости: К1, ФС1, Б1",cls:"Прямые узлы · 27 340 ₽/т",alt:"возможен «Составные узлы» · 32 980 ₽/т",
+    signs:[["марок",3],["деталей",256],["деталей на тонну","19,0"]],base:[368679.90,444735.30],amt:[379740.30,458077.36],
+    lines:[["Масса × тариф","reference",[379740.30,458077.36]]]},
+   {title:"Элементы связей Демо",method:"по тоннажу",mass:"9,070 т",massSrc:"из ведомости: П1, П2, РС1, СВ1",cls:"Один профиль · 21 670 ₽/т",alt:"возможен «Сборные» · 25 810 ₽/т",
+    signs:[["марок",4],["деталей",276],["деталей на тонну","30,4"]],base:[196546.90,234096.70],amt:[202443.31,241119.60],
+    lines:[["Масса × тариф","reference",[202443.31,241119.60]]]}],
+  extraWork:[["Стыки по плану раскроя, 37 шт.","reference",[57165.00,57165.00]]],
+  others:[["Покупные","manual",4186.50],["Логистика","manual",6925.00]],
+  metalBlock:{mode:"customer",variant:"splice",parts:17,plan:"план посчитан 24.11.2026, актуален",
+   variants:{no_splice:"113 хлыстов, 7 стыков",splice:"99 хлыстов, 37 стыков"},
+   need:[["I30Б1","С355","10 × 12 м",3948.00],["Труба 140x140x5","С355","21 × 12 м",5213.83],["Труба 100x100x4","С255","11 × 12 м",1548.57],["Труба 80x80x4","С255","14 × 12 м, 1 × 6 м",1604.48],["I40Б2","С255","3 × 12 м",2376.00],["Швеллер 20П","С255","31 × 12 м",6844.73],["Уголок 100x8","С255","8 × 12 м",1175.97],["Лист 20","С355","лист, надбавка 3 %",362.23],["Лист 12","С255","лист, надбавка 3 %",217.70],["Лист 10","С255","лист, надбавка 3 %",339.74],["Лист 8","С255","лист, надбавка 3 %",267.05]],needTotal:23898.30},
+  action:"review"},
+ batch:{number:"ДЕМО-ЗАЯВКА-ПАРТИЯ",title:"Партия крепёжных ушек Демо",client:"Клиент Демо-1",date:"01.11.2026",due:"не задан",
+  status:["draft","черновик"],sent:"на проверку не отправлялась",
+  load:"1,00",urgency:"1,00",workBase:[9165.58,9165.58],work:[9165.58,9165.58],metal:2835.00,other:0,total:[12000.58,12000.58],
+  prov:{reference:3595.60,program:2997.00,expert:2572.98,manual:2835.00},
+  positions:[
+   {title:"Крепёжные ушки Демо",method:"по операциям",mass:"36 шт.",massSrc:"партия",cls:"2 операции, оснастка",alt:"",signs:[],base:[9165.58,9165.58],amt:[9165.58,9165.58],
+    lines:[["Сверление: программа 2,70 мин/шт.","program",[2997.00,2997.00]],["Сверление: установ 2,40 мин/шт.","reference",[2664.00,2664.00]],["Сверление: наладка 16,50 мин, разово","expert",[508.75,508.75]],["Галтовка: программа раскладки 14,20 мин","expert",[324.23,324.23]],["Галтовка: 3 загрузки × 13,60 мин","reference",[931.60,931.60]],["Оснастка, разово","expert",[1740.00,1740.00]]],
+    compare:[[18,5862.44,325.69],[36,9165.58,254.60],[72,16082.42,223.37]]}],
+  extraWork:[],others:[],
+  metalBlock:{mode:"shop",own:[["Металл позиции «Крепёжные ушки Демо»","manual",2835.00]]},
+  action:"draft"}
+};
+const ABOUT={
+ A:"Карточка читается как смета: шапка, позиции, металл, коэффициенты и итог, проверка в конце. Ничего не спрятано, порядок совпадает с формулой расчёта. Длинно: на комплекте КМД до итога и кнопки «Подтвердить» два-три экрана прокрутки.",
+ B:"Слева то, что правят: позиции и металл. Справа закреплены цена с вилкой, коэффициенты, происхождение и проверка — они видны при любой прокрутке, и правка позиции сразу показывает, что стало с ценой. На узком экране правая колонка уходит под левую.",
+ C:"Наверху полоса с ценой, статусом и действием, ниже вкладки «Расчёт», «Металл», «Проверка». Карточка короткая, но металл и ход проверки не видны одновременно с позициями: технологу придётся ходить по вкладкам.",
+ L:"Раздел «Заявки»: статус проверки, срок ответа и итог видны без открытия карточки. Список один для всех вариантов карточки.",
+ S:"Общие для всех вариантов значки и строки состояний: статус заявки, происхождение строки, изменившийся справочник, неполный расчёт, возврат с замечанием, исход."
+};
+const nf=(x,d=2)=>Number(x).toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fork=(a,short)=>a[0]===a[1]?nf(a[0]):`${nf(a[0])} … ${nf(a[1])}`;
+const ICON={
+ good:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--good)"/><path d="M4.5 8.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+ info:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--accent)"/><path d="M8 4.2v4.6M8 11v1" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+ warn:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l7 12.5H1z" fill="var(--warn)"/><path d="M8 6v4M8 11.4v1" fill="none" stroke="#0b0b0b" stroke-width="1.6"/></svg>',
+ crit:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--crit)"/><path d="M5 5l6 6M11 5l-6 6" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+ draft:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="3 2"/></svg>',
+ closed:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--ink2)" stroke-width="1.6"/><path d="M5 5l6 6M11 5l-6 6" fill="none" stroke="var(--ink2)" stroke-width="1.6"/></svg>',
+ reference:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--accent)"/><path d="M5 6h6M5 8.5h6M5 11h4" stroke="#fff" stroke-width="1.3"/></svg>',
+ program:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 7-7 7-7-7z" fill="var(--seq6)"/></svg>',
+ expert:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="var(--seq2)" stroke="var(--seq6)" stroke-width="1.4"/><circle cx="8" cy="6.5" r="1.8" fill="var(--seq6)"/><path d="M4.6 11.6c.8-1.8 6-1.8 6.8 0" fill="none" stroke="var(--seq6)" stroke-width="1.4"/></svg>',
+ manual:'<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="var(--outline)" stroke-width="1.4"/><path d="M5 11l1-3 4-4 2 2-4 4z" fill="none" stroke="var(--ink)" stroke-width="1.3"/></svg>'
+};
+const badge=(k,t)=>`<span class="badge">${ICON[k]}${esc(t)}</span>`;
+const og=k=>badge(k,ORIGIN[k]);
+let cur="A",inq="kmd",inner="calc";
+const Q=()=>D[inq];
+
+function header(q,withPrice){
+  return `<div class="head"><h2>${esc(q.number)}</h2>${badge(q.status[0],q.status[1])}${withPrice?`<span class="price">${fork(q.total)} <small>₽ без НДС</small></span>`:""}<span class="sp">${actions(q)}</span></div>
+  <p class="small">${esc(q.title)} <span class="muted">· ${esc(q.client)} · от ${q.date} · срок ответа ${q.due}</span></p>`;
+}
+function actions(q){
+  return q.action==="review"
+   ?`<button class="btn" type="button">Вернуть с замечанием</button><button class="btn pri" type="button">Подтвердить расчёт</button>`
+   :`<button class="btn" type="button">Отказ</button><button class="btn pri" type="button">Отправить на проверку</button>`;
+}
+function positions(q){
+  let h="";
+  q.positions.forEach((p,i)=>{
+    h+=`<div class="stack" style="gap:6px"><div class="head"><h3>${i+1}. ${esc(p.title)}</h3><span class="small muted">${p.method} · ${p.mass} <span>(${esc(p.massSrc)})</span></span><span class="sp"><button class="btn" type="button">Изменить</button></span></div>
+    <p class="small">${esc(p.cls)}${p.alt?` <span class="muted">· ${esc(p.alt)}</span>`:""}</p>
+    ${p.signs.length?`<div class="signs">Признаки для выбора класса: ${p.signs.map(s=>`<span>${s[0]} <b>${s[1]}</b></span>`).join("")}</div>`:""}
+    <div class="scroll"><table><thead><tr><th>Строка</th><th>Происхождение</th><th class="n">₽ после коэффициентов</th></tr></thead><tbody>
+    ${p.lines.map(l=>`<tr><td>${esc(l[0])}</td><td>${og(l[1])}</td><td class="n">${fork(l[2])}</td></tr>`).join("")}
+    <tr class="total"><td colspan="2">Позиция${p.base[0]!==p.amt[0]?` <span class="muted" style="font-weight:400">· до коэффициентов ${fork(p.base)}</span>`:""}</td><td class="n">${fork(p.amt)}</td></tr></tbody></table></div>
+    ${p.compare?`<div class="scroll"><table><thead><tr><th>Тираж для сравнения</th><th class="n">Партия, ₽</th><th class="n">За штуку, ₽</th></tr></thead><tbody>${p.compare.map(c=>`<tr${c[0]===36?"":' class="sub"'}><td>${c[0]} шт.${c[0]===36?" — в расчёте":" — оценка"}</td><td class="n">${nf(c[1])}</td><td class="n">${nf(c[2])}</td></tr>`).join("")}</tbody></table></div>`:""}</div>`;
+  });
+  if(q.extraWork.length||q.others.length){
+    h+=`<div class="scroll"><table><thead><tr><th>Работа и прочие строки заявки</th><th>Происхождение</th><th class="n">₽</th></tr></thead><tbody>
+    ${q.extraWork.map(l=>`<tr><td>${esc(l[0])} <span class="muted">· работа, под коэффициентами</span></td><td>${og(l[1])}</td><td class="n">${fork(l[2])}</td></tr>`).join("")}
+    ${q.others.map(l=>`<tr><td>${esc(l[0])}</td><td>${og(l[1])}</td><td class="n">${nf(l[2])}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  return `<div class="card"><div class="head"><h2>Позиции</h2><span class="sp"><button class="btn" type="button">Добавить позицию</button><button class="btn" type="button">Добавить строку</button></span></div>${h}</div>`;
+}
+function metal(q){
+  const m=q.metalBlock;
+  if(m.mode==="shop") return `<div class="card"><div class="head"><h2>Металл</h2><span class="seg" role="group" aria-label="Чей металл"><button type="button" aria-pressed="true">Металл цеха</button><button type="button" aria-pressed="false">Металл заказчика</button></span><span class="sp"><button class="btn" type="button">Загрузить ведомость</button></span></div>
+   <div class="warnline">${ICON.info}<span><b>Ведомость деталей не загружена.</b> Потребность не считается; металл задан суммой в позиции.</span></div>
+   <div class="scroll"><table><thead><tr><th>Строка</th><th>Происхождение</th><th class="n">₽</th></tr></thead><tbody>${m.own.map(l=>`<tr><td>${esc(l[0])}</td><td>${og(l[1])}</td><td class="n">${nf(l[2])}</td></tr>`).join("")}</tbody></table></div></div>`;
+  return `<div class="card"><div class="head"><h2>Металл</h2><span class="seg" role="group" aria-label="Чей металл"><button type="button" aria-pressed="false">Металл цеха</button><button type="button" aria-pressed="true">Металл заказчика</button></span>${badge("good",m.plan)}<span class="sp"><button class="btn" type="button">Загрузить ведомость</button><button class="btn" type="button">Скачать потребность, xlsx</button></span></div>
+   <div class="head"><span class="small muted">Раскрой:</span><span class="seg" role="group" aria-label="Вариант раскроя"><button type="button" aria-pressed="false">Без стыков · ${m.variants.no_splice}</button><button type="button" aria-pressed="true">Со стыками · ${m.variants.splice}</button></span></div>
+   <p class="small">Строка металла в цене — <b>0,00 ₽</b>: металл даёт заказчик. Потребность посчитана с раскроем из ${m.parts} позиций ведомости; стыки стоят в работе.</p>
+   <details><summary class="small" style="cursor:pointer">Потребность: ${m.need.length} строк, ${nf(m.needTotal/1000,3)} т к поставке</summary>
+   <div class="scroll"><table><thead><tr><th>Профиль</th><th>Сталь</th><th>Хлысты</th><th class="n">кг к поставке</th></tr></thead><tbody>${m.need.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${nf(r[3],1)}</td></tr>`).join("")}<tr class="total"><td colspan="3">Итого</td><td class="n">${nf(m.needTotal,1)}</td></tr></tbody></table></div></details></div>`;
+}
+function coefs(q){return `<div class="head"><span class="field">Загрузка и сезонность <span class="inp">${q.load}</span></span><span class="field">Срочность <span class="inp">${q.urgency}</span></span></div>`}
+function totals(q){
+  return `<dl class="kv"><dt>Работа до коэффициентов</dt><dd>${fork(q.workBase)}</dd><dt>Работа × ${q.load} × ${q.urgency}</dt><dd>${fork(q.work)}</dd><dt>Металл${q.metalBlock.mode==="customer"?" (заказчика)":""}</dt><dd>${nf(q.metal)}</dd><dt>Прочие строки</dt><dd>${nf(q.other)}</dd><dt class="sum">Цена без НДС, ₽</dt><dd class="sum">${fork(q.total)}</dd></dl>`;
+}
+function prov(q){
+  const sum=Object.values(q.prov).reduce((a,b)=>a+b,0);
+  const keys=Object.keys(q.prov).filter(k=>q.prov[k]>0);
+  return `<h3>Откуда цифра${q.total[0]!==q.total[1]?" (по верхней границе)":""}</h3><div class="prov" role="img" aria-label="Происхождение суммы">${keys.map(k=>`<i class="f-${k}" style="flex:${q.prov[k]}"></i>`).join("")}</div>
+  <div class="legend">${keys.map(k=>`<span>${og(k)} <span class="n">${nf(q.prov[k]/sum*100,1)} %</span></span>`).join("")}</div>`;
+}
+function review(q,withButtons){
+  const line=q.action==="review"
+    ?`<div class="warnline">${ICON.info}<span><b>Ждёт технолога.</b> ${esc(q.sent)}. Подтвердить может технолог или владелец; автор последней правки — не может.</span></div>`
+    :`<div class="warnline">${ICON.draft}<span><b>Черновик.</b> ${esc(q.sent)}. Заказ создаётся только из подтверждённого расчёта.</span></div>`;
+  return `${line}${withButtons?`<div class="head">${actions(q)}</div>`:""}`;
+}
+function viewA(){const q=Q();return `<div class="stack"><div class="card">${header(q,false)}</div>${positions(q)}${metal(q)}<div class="card"><h2>Коэффициенты и итог</h2>${coefs(q)}${totals(q)}${prov(q)}</div><div class="card"><h2>Проверка</h2>${review(q,true)}</div></div>`}
+function viewB(){const q=Q();return `<div class="stack"><div class="card">${header(q,false)}</div><div class="two"><div class="stack">${positions(q)}${metal(q)}</div>
+  <div class="card side"><h2>Цена</h2><div class="price">${fork(q.total)} <small>₽ без НДС</small></div>${coefs(q)}${totals(q)}${prov(q)}<h2>Проверка</h2>${review(q,false)}</div></div></div>`}
+function viewC(){const q=Q();
+  const tabs=[["calc","Расчёт"],["metal","Металл"],["review","Проверка"]];
+  const body={calc:()=>`${positions(q)}<div class="card"><h2>Коэффициенты и итог</h2>${coefs(q)}${totals(q)}${prov(q)}</div>`,metal:()=>metal(q),review:()=>`<div class="card"><h2>Проверка</h2>${review(q,false)}</div>`}[inner]();
+  return `<div class="stack"><div class="card">${header(q,true)}<div class="inner" role="tablist" aria-label="Разделы карточки">${tabs.map(t=>`<button type="button" role="tab" data-inner="${t[0]}" aria-selected="${inner===t[0]}">${t[1]}</button>`).join("")}</div></div>${body}</div>`}
+function viewL(){
+  const rows=[["ДЕМО-ЗАЯВКА-КМД","Демо-склад 18 × 36 м (вымышленный объект)","Клиент Демо-1",["info","на проверке"],"не задан","650 460,11 … 767 473,46"],["ДЕМО-ЗАЯВКА-ПАРТИЯ","Партия крепёжных ушек Демо","Клиент Демо-1",["draft","черновик"],"не задан","12 000,58"]];
+  return `<div class="card"><div class="head"><h2>Заявки</h2><span class="seg" role="group" aria-label="Отбор"><button type="button" aria-pressed="true">В работе · 2</button><button type="button" aria-pressed="false">На проверке · 1</button><button type="button" aria-pressed="false">С исходом · 0</button></span><span class="sp"><button class="btn pri" type="button">Новая заявка</button></span></div>
+  <div class="scroll"><table><thead><tr><th>Номер</th><th>Название</th><th>Клиент</th><th>Статус</th><th>Срок ответа</th><th class="n">Цена без НДС, ₽</th></tr></thead><tbody>${rows.map(r=>`<tr><td><a href="#" onclick="return false">${r[0]}</a></td><td>${esc(r[1])}</td><td>${r[2]}</td><td>${badge(r[3][0],r[3][1])}</td><td class="muted">${r[4]}</td><td class="n">${r[5]}</td></tr>`).join("")}</tbody></table></div>
+  <p class="small muted">Ниже — строки-примеры остальных статусов, в демо-базе их нет.</p>
+  <div class="scroll"><table><tbody>
+  <tr><td>ПРИМЕР-3</td><td>Навес (пример)</td><td>—</td><td>${badge("good","подтверждён")}</td><td>28.11.2026</td><td class="n">цифра из снимка</td></tr>
+  <tr><td>ПРИМЕР-4</td><td>Ограждение (пример)</td><td>—</td><td>${badge("warn","возвращён с замечанием")}</td><td>${badge("crit","срок вчера")}</td><td class="n">${badge("warn","расчёт неполный")}</td></tr>
+  <tr><td>ПРИМЕР-5</td><td>Площадка (пример)</td><td>—</td><td>${badge("good","заказ создан")}</td><td class="muted">—</td><td class="n">цифра из снимка</td></tr>
+  <tr><td>ПРИМЕР-6</td><td>Лестница (пример)</td><td>—</td><td>${badge("closed","отказ клиента")}</td><td class="muted">—</td><td class="n">цифра из снимка</td></tr></tbody></table></div></div>`}
+function viewS(){return `<div class="card"><h2>Статус заявки — значок и подпись</h2>
+  <div class="legend">${badge("draft","черновик")}${badge("info","на проверке")}${badge("warn","возвращён с замечанием")}${badge("good","подтверждён")}${badge("good","заказ создан")}${badge("closed","отказ клиента")}${badge("closed","отказ цеха")}</div>
+  <h2>Происхождение строки — значок и подпись</h2>
+  <div class="legend">${og("reference")}${og("program")}${og("expert")}${og("manual")}</div>
+  <h2>Строки состояний карточки</h2>
+  <div class="warnline">${ICON.warn}<span><b>Возвращено с замечанием.</b> Текст замечания технолога стоит здесь целиком. Заявка снова черновик. <button class="btn" type="button">Отправить на проверку</button></span></div>
+  <div class="warnline">${ICON.good}<span><b>Подтверждено.</b> Кто и когда; цифры — снимок расчёта и больше не пересчитываются. <button class="btn pri" type="button">Создать заказ</button> <button class="btn" type="button">Переоткрыть</button></span></div>
+  <div class="warnline">${ICON.warn}<span><b>Справочник изменился после подтверждения.</b> Цена в карточке — по прежним значениям. <button class="btn" type="button">Пересчитать</button> вернёт заявку в черновик.</span></div>
+  <div class="warnline">${ICON.warn}<span><b>Расчёт неполный:</b> у позиции 2 нет тарифа на дату заявки. Итог показан без неё; отправить на проверку нельзя.</span></div>
+  <div class="warnline">${ICON.warn}<span><b>План раскроя устарел.</b> Ведомость или правила материалов изменились. <button class="btn" type="button">Пересчитать раскрой</button></span></div>
+  <div class="warnline">${ICON.info}<span><b>Марки вне позиций:</b> перечень марок ведомости, не вошедших ни в одну позицию, и их масса.</span></div>
+  <div class="warnline">${ICON.good}<span><b>Заказ создан.</b> Ссылка на заказ; заявка закрыта и не правится.</span></div>
+  <div class="warnline">${ICON.closed}<span><b>Отказ клиента.</b> Причина текстом; расчёт остаётся для сверки.</span></div>
+  <h2>Создание заказа при вилке</h2>
+  <p class="small">Диалог: контрагент, юрлицо цеха, ставка НДС юрлица и цена — поле ввода с подписью границ вилки; цена вне вилки не принимается, отказ называет границы.</p></div>`}
+function draw(){
+  document.getElementById("about").textContent=ABOUT[cur];
+  document.getElementById("pick").hidden=cur==="L"||cur==="S";
+  document.getElementById("stage").innerHTML=({A:viewA,B:viewB,C:viewC,L:viewL,S:viewS})[cur]();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.v;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));draw()});
+document.getElementById("pick").addEventListener("click",e=>{const b=e.target.closest("[data-inq]");if(!b)return;inq=b.dataset.inq;document.querySelectorAll("#pick button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.getElementById("stage").addEventListener("click",e=>{const b=e.target.closest("[data-inner]");if(b){inner=b.dataset.inner;draw()}});
+draw();
+</script>

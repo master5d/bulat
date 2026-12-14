@@ -1,0 +1,256 @@
+{
+  "inquiry": {
+    "id": "0283e148-ed32-4b8c-8315-77ea3a1179e0",
+    "number": "ДЕМО-15-2",
+    "inquiry_date": "2026-11-22",
+    "client_name": "Демо-клиент",
+    "counterparty_id": null,
+    "legal_entity_id": null,
+    "title": "Партия монтажных пластин",
+    "reply_due": "2026-11-27",
+    "note": null,
+    "status": "draft",
+    "load_factor": "1.0375",
+    "urgency_factor": "1.0000",
+    "metal_mode": "shop",
+    "metal_variant": "no_splice",
+    "metal_manual_amount": null,
+    "revision": 2,
+    "last_edited_by": "human:test",
+    "submitted_by": null,
+    "submitted_at": null,
+    "review_note": null,
+    "confirmed_by": null,
+    "confirmed_at": null,
+    "confirmed_fingerprint": null,
+    "outcome": null,
+    "outcome_reason": null,
+    "outcome_at": null,
+    "order_id": null
+  },
+  "status": "draft",
+  "review": {
+    "submitted_by": null,
+    "submitted_at": null,
+    "review_note": null,
+    "confirmed_by": null,
+    "confirmed_at": null,
+    "last_edited_by": "human:test"
+  },
+  "references_changed": false,
+  "positions": [
+    {
+      "lines": [
+        {
+          "loads": 2,
+          "operation_id": "75a92937-dff1-4bb8-81fe-ffecd043920e",
+          "setup_origin": null,
+          "setup_minutes": "0",
+          "program_origin": "program",
+          "default_minutes": null,
+          "program_minutes": "28.00"
+        },
+        {
+          "loads": null,
+          "operation_id": "b5509815-d209-41af-a269-df51c1ad1673",
+          "setup_origin": "expert",
+          "setup_minutes": "15.00",
+          "program_origin": "expert",
+          "default_minutes": null,
+          "program_minutes": "3.50"
+        }
+      ],
+      "title": "Пластины",
+      "method": "operations",
+      "quantity": 24,
+      "material_mode": "shop",
+      "fixture_amount": "2100.00",
+      "material_amount": "8400.00",
+      "compare_quantities": [
+        48,
+        96
+      ]
+    }
+  ],
+  "position_facts": [
+    {
+      "index": 1,
+      "mass_t": null,
+      "marks": null,
+      "pieces": null,
+      "pieces_per_t": null,
+      "mark_mass_min_t": null,
+      "mark_mass_max_t": null
+    }
+  ],
+  "other_lines": [
+    {
+      "kind": "logistics",
+      "note": "Упаковка и перевозка",
+      "amount": "1600.00"
+    }
+  ],
+  "quote": {
+    "positions": [
+      {
+        "index": 1,
+        "lines": [
+          {
+            "label": "program",
+            "origin": "program",
+            "base_min": "1680.00",
+            "base_max": "1680.00",
+            "amount_min": "1743.00",
+            "amount_max": "1743.00",
+            "factored": true,
+            "missing": null
+          },
+          {
+            "label": "loads",
+            "origin": "reference",
+            "base_min": "480.00",
+            "base_max": "480.00",
+            "amount_min": "498.00",
+            "amount_max": "498.00",
+            "factored": true,
+            "missing": null
+          },
+          {
+            "label": "program",
+            "origin": "expert",
+            "base_min": "3360.00",
+            "base_max": "3360.00",
+            "amount_min": "3486.00",
+            "amount_max": "3486.00",
+            "factored": true,
+            "missing": null
+          },
+          {
+            "label": "per_piece_default",
+            "origin": "reference",
+            "base_min": "1200.00",
+            "base_max": "1200.00",
+            "amount_min": "1245.00",
+            "amount_max": "1245.00",
+            "factored": true,
+            "missing": null
+          },
+          {
+            "label": "setup",
+            "origin": "expert",
+            "base_min": "600.00",
+            "base_max": "600.00",
+            "amount_min": "622.50",
+            "amount_max": "622.50",
+            "factored": true,
+            "missing": null
+          },
+          {
+            "label": "fixture",
+            "origin": "expert",
+            "base_min": "2100.00",
+            "base_max": "2100.00",
+            "amount_min": "2100.00",
+            "amount_max": "2100.00",
+            "factored": false,
+            "missing": null
+          }
+        ],
+        "total_min": "9694.50",
+        "total_max": "9694.50",
+        "comparisons": [
+          {
+            "quantity": 48,
+            "batch": "16666.50",
+            "per_piece": "347.22",
+            "approximate": true
+          },
+          {
+            "quantity": 96,
+            "batch": "30610.50",
+            "per_piece": "318.86",
+            "approximate": true
+          }
+        ]
+      }
+    ],
+    "work": [],
+    "metal": [
+      {
+        "label": "metal_position",
+        "origin": "manual",
+        "base_min": "8400.00",
+        "base_max": "8400.00",
+        "amount_min": "8400.00",
+        "amount_max": "8400.00",
+        "factored": false,
+        "missing": null
+      }
+    ],
+    "metal_total": "8400.00",
+    "other": [
+      {
+        "label": "other",
+        "origin": "manual",
+        "base_min": "1600.00",
+        "base_max": "1600.00",
+        "amount_min": "1600.00",
+        "amount_max": "1600.00",
+        "factored": false,
+        "missing": null
+      }
+    ],
+    "work_base_min": "9420.00",
+    "work_base_max": "9420.00",
+    "work_min": "9694.50",
+    "work_max": "9694.50",
+    "total_min": "19694.50",
+    "total_max": "19694.50",
+    "provenance_min": {
+      "reference": "1743.00",
+      "program": "1743.00",
+      "expert": "6208.50",
+      "manual": "10000.00"
+    },
+    "provenance_max": {
+      "reference": "1743.00",
+      "program": "1743.00",
+      "expert": "6208.50",
+      "manual": "10000.00"
+    },
+    "complete": true
+  },
+  "fingerprint": "8edb594742a0edcf941120fc149325c15592184a460ddc71eae44335434cb750",
+  "references": {
+    "tariffs": {},
+    "operations": {
+      "75a92937-dff1-4bb8-81fe-ffecd043920e": {
+        "mode": "per_load",
+        "hour_price": "3600.00",
+        "default_minutes": "4.00"
+      },
+      "b5509815-d209-41af-a269-df51c1ad1673": {
+        "mode": "per_piece",
+        "hour_price": "2400.00",
+        "default_minutes": "1.25"
+      }
+    }
+  },
+  "metal": {
+    "mode": "shop",
+    "variant": "no_splice",
+    "markup": "0.0000",
+    "flat_allowance": "0",
+    "parts": 0,
+    "manual_amount": null,
+    "km_waste": "0.0500",
+    "elements": [],
+    "elements_purchase": null,
+    "plan": null,
+    "need": [],
+    "need_total_t": null,
+    "unassigned_marks": []
+  },
+  "unassigned_marks": [],
+  "marks": []
+}

@@ -1,0 +1,12 @@
+{
+  "token": "bulat_h_demo_token_00",
+  "expires_at": "2026-11-05T09:00:00+00:00",
+  "user": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "login": "owner",
+    "display_name": "owner",
+    "role": "owner",
+    "section_id": null,
+    "worker_id": null
+  }
+}

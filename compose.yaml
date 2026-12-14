@@ -1,0 +1,64 @@
+# Демо-цех Булата на одной ВМ (план 7). Секреты — только в .env рядом (его создаёт install.sh); порт ядра — только 127.0.0.1.
+name: bulat
+
+x-bulat: &bulat
+  image: bulat:local
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    BULAT_DATABASE_URL: postgresql+psycopg://bulat:${POSTGRES_PASSWORD:?run install.sh}@db:5432/bulat
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: bulat
+      POSTGRES_DB: bulat
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bulat -d bulat"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  core:
+    <<: *bulat
+    build: .
+    ports:
+      - "127.0.0.1:${BULAT_PORT:-8080}:8000"
+    volumes:
+      - agent-token:/run/bulat/agent
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  agents:
+    <<: *bulat
+    command: ["bulat", "agents", "schedule", "--token-file", "/run/bulat/agent/dispatcher.token", "--api-url", "http://core:8000"]
+    volumes:
+      - agent-token:/run/bulat/agent:ro
+    depends_on:
+      core:
+        condition: service_healthy
+
+  backup:
+    <<: *bulat
+    command: ["bulat", "backup", "daemon", "--dir", "/backups"]
+    volumes:
+      - ./backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  agent-token:

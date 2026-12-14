@@ -1,0 +1,14 @@
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  header,
+  nav,
+  button,
+  .print\:hidden,
+  [data-print="hide"] {
+    display: none !important;
+  }
+}

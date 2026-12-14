@@ -1,0 +1,53 @@
+{
+  "default": {
+    "stock_lengths_mm": [
+      12000
+    ],
+    "kerf_mm": 3,
+    "end_trim_mm": 0,
+    "max_splices": 1,
+    "min_piece_mm": 500,
+    "price_per_tonne": "90000",
+    "flat_allowance": "0.03",
+    "splice_price": "1500"
+  },
+  "rules": [
+    {
+      "group": "Лист 20",
+      "steel": "С355",
+      "stock_lengths_mm": [
+        12000
+      ],
+      "kerf_mm": 3,
+      "end_trim_mm": 0,
+      "max_splices": 1,
+      "min_piece_mm": 500,
+      "price_per_tonne": "98000"
+    },
+    {
+      "group": "Труба 140x140x5",
+      "steel": "С355",
+      "stock_lengths_mm": [
+        12000
+      ],
+      "kerf_mm": 3,
+      "end_trim_mm": 0,
+      "max_splices": 1,
+      "min_piece_mm": 700,
+      "price_per_tonne": "105000"
+    },
+    {
+      "group": "Труба 80x80x4",
+      "steel": null,
+      "stock_lengths_mm": [
+        12000,
+        6000
+      ],
+      "kerf_mm": 3,
+      "end_trim_mm": 0,
+      "max_splices": 1,
+      "min_piece_mm": 400,
+      "price_per_tonne": "90000"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000701",
+    "account_id": "00000000-0000-4000-8000-000000000501",
+    "statement_id": "00000000-0000-4000-8000-000000000601",
+    "external_id": "00-0001",
+    "day": "2026-11-02",
+    "direction": "out",
+    "amount": "312000.00",
+    "vat_amount": "52000.00",
+    "counterparty_name": "ООО «Демо-Металлобаза»",
+    "counterparty_tax_id": "0011223344",
+    "counterparty_account": "00702810000000000777",
+    "purpose": "Оплата металлопроката по счёту 00-117",
+    "line_no": 0,
+    "created_at": "2026-11-23T07:30:00+00:00",
+    "status": "allocated",
+    "allocations": [
+      {
+        "id": "00000000-0000-4000-8000-000000000801",
+        "operation_id": "00000000-0000-4000-8000-000000000701",
+        "amount": "312000.00",
+        "category": "materials",
+        "order_id": "00000000-0000-4000-8000-000000000101",
+        "invoice_id": null,
+        "method": "manual",
+        "rule": null
+      }
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000702",
+    "account_id": "00000000-0000-4000-8000-000000000501",
+    "statement_id": "00000000-0000-4000-8000-000000000601",
+    "external_id": "00-0002",
+    "day": "2026-11-05",
+    "direction": "in",
+    "amount": "450000.00",
+    "vat_amount": "75000.00",
+    "counterparty_name": "ООО «Демо-Монтаж»",
+    "counterparty_tax_id": "0098765109",
+    "counterparty_account": null,
+    "purpose": "Аванс по счёту 1 от 02.11.2026",
+    "line_no": 1,
+    "created_at": "2026-11-23T07:30:00+00:00",
+    "status": "unallocated",
+    "allocations": []
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000703",
+    "account_id": "00000000-0000-4000-8000-000000000501",
+    "statement_id": "00000000-0000-4000-8000-000000000601",
+    "external_id": "00-0003",
+    "day": "2026-11-06",
+    "direction": "out",
+    "amount": "15000.00",
+    "vat_amount": "2500.00",
+    "counterparty_name": "ООО «Демо-Логистик»",
+    "counterparty_tax_id": "0044556677",
+    "counterparty_account": null,
+    "purpose": "Доставка металла на площадку",
+    "line_no": 2,
+    "created_at": "2026-11-23T07:30:00+00:00",
+    "status": "unallocated",
+    "allocations": []
+  }
+]

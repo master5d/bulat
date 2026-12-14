@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "./motion.css";
+@source "../";
+@source not "../test";
+@source not "../**/*.test.{ts,tsx}";
+@source "../../vendor/desops-ui-kit/components";
+@theme {
+  --color-*: initial;
+  /* все overrides из DESIGN.md, имя в имя, значение в значение; --color-black входит в overrides */
+  --color-background: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-variant: #e6e5e1;
+  --color-text-primary: #0b0b0b;
+  --color-on-surface: #0b0b0b;
+  --color-text-secondary: #52514e;
+  --color-on-surface-variant: #52514e;
+  --color-primary: #2a78d6;
+  --color-on-primary: #ffffff;
+  --color-secondary: #e6e5e1;
+  --color-on-secondary: #0b0b0b;
+  --color-accent: #cde2fb;
+  --color-error: #d03b3b;
+  --color-black: #0b0b0b;
+  --color-money: #6b6a66;
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-serious: #ec835a;
+  --color-status-critical: #d03b3b;
+  --color-seq-100: #cde2fb;
+  --color-seq-200: #9ec5f4;
+  --color-seq-300: #6da7ec;
+  --color-seq-450: #2a78d6;
+  --color-seq-600: #184f95;
+  --color-outline: #8a8984;
+  --text-dense: 0.8125rem;
+  --spacing-touch: 3.5rem;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+[data-theme="demo"] {
+  --color-background: #fff6e7;
+  --color-surface: #fffcf5;
+  --color-surface-container: var(--color-surface);
+  --color-surface-variant: #f4e4cc;
+  --color-text-primary: #2b1b0e;
+  --color-on-surface: var(--color-text-primary);
+  --color-text-secondary: #60482f;
+  --color-on-surface-variant: var(--color-text-secondary);
+  --color-primary: #8a470b;
+  --color-on-primary: #ffffff;
+  --color-secondary: var(--color-surface-variant);
+  --color-on-secondary: var(--color-text-primary);
+  --color-accent: #f8d59b;
+  --color-error: #a12a2a;
+  --color-outline: #8c7153;
+  --color-seq-100: #fae6c1;
+  --color-seq-200: #f4cc86;
+  --color-seq-300: #d99b4c;
+  --color-seq-450: #a95c1a;
+  --color-seq-600: #783b09;
+}

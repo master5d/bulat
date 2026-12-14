@@ -1,0 +1,20 @@
+{
+  "descriptor": "Светлая мастерская: тёплые светлые поверхности, сталь-синий акцент, табличные цифры; статус — цвет со значком и подписью; данные и честное «факта нет» важнее украшений.",
+  "dials": {
+    "variance": 2,
+    "motion": 2,
+    "density": 7
+  },
+  "palette": {
+    "light": {
+      "bg": "#f7f7f5",
+      "surface": "#ffffff",
+      "accent": "#2a78d6",
+      "fg": "#0b0b0b",
+      "muted": "#52514e",
+      "line": "#e6e5e1"
+    }
+  },
+  "rationale": "Значения — из утверждённого наброска docs/design/mockups/home-screen-v2.html; синяя шкала и статусы совпадают с эталоном скилла dataviz (palette.md: blue 100–700, status good/warning/serious/critical). Только светлая тема.",
+  "derived-from": "DESIGN.md"
+}

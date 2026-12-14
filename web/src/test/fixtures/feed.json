@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "decision",
+    "at": "2026-11-18T06:40:00+00:00",
+    "actor": "agent:dispatcher",
+    "action": "invoice.create",
+    "title": "Черновик счёта клиенту",
+    "status": "pending",
+    "decision_id": "00000000-0000-4000-8000-000000000501",
+    "entity": null,
+    "entity_id": null
+  },
+  {
+    "kind": "journal",
+    "at": "2026-11-22T12:05:00+00:00",
+    "actor": "human:demo-owner",
+    "action": "order.cost.add",
+    "title": "Фактическая затрата заказа",
+    "status": null,
+    "decision_id": null,
+    "entity": "order_costs",
+    "entity_id": "00000000-0000-4000-8000-000000000601"
+  },
+  {
+    "kind": "decision",
+    "at": "2026-11-21T09:30:00+00:00",
+    "actor": "agent:dispatcher",
+    "action": "invoice.create",
+    "title": "Черновик счёта клиенту",
+    "status": "approved",
+    "decision_id": "00000000-0000-4000-8000-000000000502",
+    "entity": null,
+    "entity_id": null
+  },
+  {
+    "kind": "journal",
+    "at": "2026-11-15T09:00:00+00:00",
+    "actor": "human:demo-owner",
+    "action": "order.section.complete",
+    "title": "Завершение участка в заказе",
+    "status": null,
+    "decision_id": null,
+    "entity": "order_sections",
+    "entity_id": "00000000-0000-4000-8000-000000000602"
+  },
+  {
+    "kind": "journal",
+    "at": "2026-11-02T07:00:00+00:00",
+    "actor": "human:demo-owner",
+    "action": "order.create",
+    "title": "Заказ",
+    "status": null,
+    "decision_id": null,
+    "entity": "orders",
+    "entity_id": "00000000-0000-4000-8000-000000000101"
+  }
+]

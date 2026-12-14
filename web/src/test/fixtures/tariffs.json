@@ -1,0 +1,18 @@
+[
+  {
+    "id": "6c495d8f-a97f-403c-9cbe-0c80520808d8",
+    "product_type": "Опоры",
+    "class_name": "Класс А",
+    "description": "Типовые узлы",
+    "valid_from": "2026-11-01",
+    "price_per_t": "42000.00"
+  },
+  {
+    "id": "381a0ac7-26de-45b6-8177-518c9a8af0ff",
+    "product_type": "Опоры",
+    "class_name": "Класс Б",
+    "description": "Усложнённые узлы",
+    "valid_from": "2026-11-01",
+    "price_per_t": "54500.00"
+  }
+]

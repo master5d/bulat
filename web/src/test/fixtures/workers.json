@@ -1,0 +1,20 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000001311",
+    "full_name": "Демо-Алексеев И.И.",
+    "personnel_no": "00-001",
+    "section_id": "00000000-0000-4000-8000-000000000001",
+    "archived_at": null,
+    "has_badge": false,
+    "has_pin": false
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000001312",
+    "full_name": "Демо-Белов П.П.",
+    "personnel_no": "00-002",
+    "section_id": "00000000-0000-4000-8000-000000000002",
+    "archived_at": null,
+    "has_badge": false,
+    "has_pin": false
+  }
+]
