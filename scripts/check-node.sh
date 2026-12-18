@@ -75,7 +75,7 @@ mapfile -d '' deleted < <(git ls-files -d -z)
 # ---------------------------------------------------------------- hetzner
 # Диск хаба мал (38 ГБ), память тоже (7,6 ГБ): кэш uv/pip — один общий том на все планы, а домашний том плана
 # (venv) и каталог плана снимаются после каждого прогона при любом исходе. Остаются bare-репо, общий кэш и файл замка.
-# Перед docker run хаб проверяет MemAvailable: меньше CHECK_MIN_MEM_MB (по умолчанию 3584 МБ) — отказ с кодом 75.
+# Перед docker run хаб проверяет MemAvailable: меньше CHECK_MIN_MEM_MB (по умолчанию 3584 МБ) — отказ с кодом 75. Прогоны на хабе идут по одному: общий замок `/root/bulat-check-host.lock`, у контейнера `--memory-swap` = `--memory`.
 run_hetzner() {
   local HOST=hetzner BARE=/root/bulat-check.git WORK=/root/bulat-check-$slug
   local SSH=(ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 "$HOST")
@@ -105,13 +105,15 @@ hetzner_steps() {
   fi
   # Общий кэш — в /home/tester/.cache (uv и pip по умолчанию пишут туда); venv остаётся там, где его кладёт образ.
   # Корень нового тома принадлежит root — отдаём его пользователю контейнера (uid 1000, как и $WORK).
-  "${SSH[@]}" "exec 9>/root/bulat-check-$slug.lock; flock -w 3600 9; \
+  # Замок на ветку не мешает трём веткам идти разом: 2026-12-07 три прогона по 3 ГБ на 7,6 ГБ RAM дали
+  # семь global OOM на хабе. Общий замок хоста — не больше одного контейнера тестов за раз.
+  "${SSH[@]}" "exec 9>/root/bulat-check-$slug.lock; flock -w 3600 9; exec 8>/root/bulat-check-host.lock; flock -w 3600 8; \
 avail=\$(awk '/^MemAvailable:/ {print \$2}' /proc/meminfo); \
 if [ \"\${avail:-0}\" -lt $((min_mb * 1024)) ]; then echo \"check-node: на $HOST MemAvailable \$((\${avail:-0} / 1024)) МБ < $min_mb МБ (CHECK_MIN_MEM_MB) — прогон не запущен\" >&2; exit 75; fi; \
 chown -R 1000:1000 $WORK; docker image inspect bulat-check:py312 >/dev/null 2>&1 || docker build -q -t bulat-check:py312 - < /root/bulat-check.Dockerfile >/dev/null; \
 docker volume create $CACHEVOL >/dev/null && chown 1000:1000 \"\$(docker volume inspect -f '{{.Mountpoint}}' $CACHEVOL)\"; \
 trap 'docker volume rm -f $HOMEVOL >/dev/null 2>&1' EXIT; \
-docker run --rm --cpus 2 --memory 3g ${REMOTE_ENV_FILE:+--network host --env-file $REMOTE_ENV_FILE} -v $HOMEVOL:/home/tester -v $CACHEVOL:/home/tester/.cache -v $WORK:/work -w /work bulat-check:py312 sh -c $(printf '%q' "$inner")"
+docker run --rm --cpus 2 --memory 3g --memory-swap 3g ${REMOTE_ENV_FILE:+--network host --env-file $REMOTE_ENV_FILE} -v $HOMEVOL:/home/tester -v $CACHEVOL:/home/tester/.cache -v $WORK:/work -w /work bulat-check:py312 sh -c $(printf '%q' "$inner")"
   local rc=$?
   for path in "${fetch[@]:-}"; do
     [ -n "$path" ] || continue
