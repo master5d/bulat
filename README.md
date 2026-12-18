@@ -2,6 +2,8 @@
 
 **Production management for small steel-fabrication shops: see what every order earns while it is still in work.**
 
+*«Оставь кующего у наковальни»* — office work goes to agents, the smith stays at the anvil.
+
 Bulat is a self-hosted system for make-to-order metal-structure workshops. It follows an order from the first
 inquiry to shipment: estimate, route through the shop sections, hours and piecework from the floor, materials and
 cutting, payments and the margin forecast. Office routine is prepared by AI agents under staged autonomy; anything
