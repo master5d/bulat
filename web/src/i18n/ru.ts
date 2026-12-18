@@ -1,6 +1,7 @@
 // The only home of visible text in the cockpit; flat keys, the key type is derived from the object.
 export const ru = {
   "app.title": "Булат",
+  "app.slogan": "Оставь кующего у наковальни",
   "demo.banner": "ДЕМО — данные выдуманные",
   "demo.title_prefix": "ДЕМО · ",
   "demo.reset": "Сбросить демо",

@@ -38,6 +38,7 @@ export function LoginPage() {
 
   return (
     <main className="mx-auto mt-16 w-full max-w-sm px-4">
+      <p className="mb-4 text-center text-sm text-text-secondary">{t("app.slogan")}</p>
       <BlockFrame title={t("auth.login_title")}>
         <form className="flex flex-col gap-3" onSubmit={submit}>
           <div className="flex flex-col gap-1">
