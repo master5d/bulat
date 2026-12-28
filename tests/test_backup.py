@@ -250,3 +250,12 @@ def test_bad_backup_keep_env_only_fails_backup(monkeypatch, tmp_path, capsys):
     assert "port must be" in capsys.readouterr().err
     assert _cli(["run", "--dir", str(tmp_path)], monkeypatch, "postgresql+psycopg://u:p@127.0.0.1:1/x") == 2
     assert "backup: keep_invalid" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("url,host,port", [
+    ("postgresql+psycopg://u:p@db:5433/bulat", "db", "5433"),
+    ("postgresql+psycopg://u:p@/bulat?host=/run/postgresql&port=5434", "/run/postgresql", "5434"),
+])
+def test_pg_env_takes_host_and_socket(url, host, port):
+    env = backup._pg_env(url)
+    assert (env["PGHOST"], env["PGPORT"], env["PGDATABASE"]) == (host, port, "bulat")

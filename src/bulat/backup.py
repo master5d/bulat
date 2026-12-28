@@ -32,7 +32,9 @@ class BackupError(Exception):
 def _pg_env(url: str) -> dict[str, str]:
     parsed = make_url(url)
     env = dict(os.environ)
-    for key, value in (("PGHOST", parsed.host), ("PGPORT", parsed.port), ("PGUSER", parsed.username),
+    # Адрес сокета стоит в параметрах: postgresql:///db?host=/run/postgresql. Без него pg_dump ушёл бы на сервер по умолчанию.
+    host, port = (own or parsed.query.get(key) for own, key in ((parsed.host, "host"), (parsed.port, "port")))
+    for key, value in (("PGHOST", host), ("PGPORT", port), ("PGUSER", parsed.username),
                        ("PGPASSWORD", parsed.password), ("PGDATABASE", parsed.database)):
         if value is not None:
             env[key] = str(value)
