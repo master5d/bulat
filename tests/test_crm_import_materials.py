@@ -27,8 +27,9 @@ def test_closed_order_material_ledger(session):
         ("Тест-Профиль", "stock", "m", Decimal("2.500")),
         ("Тест-Резерв", "stock", "m", Decimal("0")),
     ]
-    assert [(m.kind.value, m.qty) for m in client[2]] == [
-        ("issue", Decimal("8.125")), ("use", Decimal("7")), ("return", Decimal("1.125")),
+    # При одинаковых created_at порядок чтения определяется UUID. Импорт проверяет состав журнала.
+    assert sorted((m.kind.value, m.qty) for m in client[2]) == [
+        ("issue", Decimal("8.125")), ("return", Decimal("1.125")), ("use", Decimal("7")),
     ]
     assert [(m.kind.value, m.qty) for m in stock[2]] == [("issue", Decimal("2.500"))]
     assert reserve[2] == []
@@ -53,7 +54,7 @@ def test_inconsistent_movement_preserves_line_and_accepted_movements(session, fi
     report = run_import(session, setup_import(session), data)
     assert [(item.deal_number, item.field) for item in items(report, "material_inconsistent")] == [(9, field)]
     (_, totals, moves), *_ = _closed_material(session)
-    assert [m.kind.value for m in moves] == accepted
+    assert sorted(m.kind.value for m in moves) == sorted(accepted)
     assert totals.on_hand == Decimal(on_hand)
 
 
