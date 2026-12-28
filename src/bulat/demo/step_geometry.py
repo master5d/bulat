@@ -1,8 +1,8 @@
 '''Utility functions for simple geometry creation using OCP (OpenCascade) primitives.
 
 This module provides a minimal API that mirrors the original CadQuery‑based
-functions used in the demo tests.  It relies on the OCP Python bindings which
-are already available in the environment.
+functions used in the demo tests. It needs only the OCP bindings that the
+runtime already installs, so CadQuery is not a dependency.
 
 The public callables are:
     * box(width, depth, height)
@@ -106,7 +106,7 @@ def write_step(shape: Shape, output: str | Path) -> None:
 
     The function uses ``STEPControl_Writer`` in *AsIs* mode.  If either the
     transfer or the write operation does not return ``IFSelect_RetDone`` a
-    ``RuntimeError`` is raised – this matches the “fail loudly” requirement.
+    ``RuntimeError`` is raised.
     """
     writer = STEPControl_Writer()
     status = writer.Transfer(shape, STEPControl_AsIs)
@@ -122,8 +122,7 @@ class Assembly:
 
     The class builds a hierarchy of shapes (or nested ``Assembly`` objects) and
     writes the result to a STEP file using the XCAF framework.  Only the API
-    required by the task is implemented – it is deliberately lightweight but
-    fully functional for the demo use‑case.
+    that the demo and the test fixtures need is implemented.
     """
 
     def __init__(self, name: str):
@@ -147,7 +146,7 @@ class Assembly:
     def export(self, output: str | Path) -> None:
         """Export the full hierarchy to a STEP file.
 
-        The implementation follows the steps described in the task:
+        Steps:
         1. Create an XCAF document.
         2. Create a top‑level assembly shape and assign its UTF‑8 name.
         3. Recursively add children, re‑using nested definitions when the same
