@@ -39,14 +39,14 @@
 | pydantic-core | 2.50.2 | MIT |
 | pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses |
 | python-dateutil | 4.0.0 | BSD-3-Clause |
-| python-multipart | 0.0.33 | Apache-2.0 |
-| reportlab | 5.1.1 | BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc. |
-| sqlalchemy | 2.1.6 | MIT |
+| python-multipart | 0.0.37 | Apache-2.0 |
+| reportlab | 5.2.0 | BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc. |
+| sqlalchemy | 2.1.10 | MIT |
 | starlette | 1.10.0 | BSD-3-Clause |
 | typing-extensions | 4.16.0 | PSF-2.0 |
 | typing-inspection | 0.4.4 | MIT |
 | tzdata | 2026.6 | Apache-2.0 |
-| uvicorn | 0.54.0 | BSD-3-Clause |
+| uvicorn | 0.58.0 | BSD-3-Clause |
 
 ## Кабина (npm)
 
@@ -115,7 +115,7 @@
 | @remix-run/route-pattern | 0.22.1 | MIT |
 | @types/parse-json | 4.0.2 | MIT |
 | @types/prop-types | 15.7.15 | MIT |
-| @types/react | 19.3.0 | MIT |
+| @types/react | 19.3.4 | MIT |
 | @types/react-dom | 19.3.0 | MIT |
 | @types/react-transition-group | 4.4.12 | MIT |
 | aria-hidden | 1.2.6 | MIT |
@@ -165,7 +165,7 @@
 | react-is | 19.3.1 | MIT |
 | react-remove-scroll | 2.7.2 | MIT |
 | react-remove-scroll-bar | 2.3.8 | MIT |
-| react-router | 8.5.1 | MIT |
+| react-router | 8.5.5 | MIT |
 | react-style-singleton | 2.2.3 | MIT |
 | react-transition-group | 4.4.5 | BSD-3-Clause |
 | reselect | 5.3.0 | MIT |
