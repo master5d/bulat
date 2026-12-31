@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from bulat.api.serialize import fixed, money
 from bulat.api.deps import Principal, get_session, now, reader
+from bulat.api.plan_priority import add_order_priorities
 from bulat.autonomy.registry import OFFICE
 from bulat.api.routers.money import _today
 from bulat.domain import UserRole
@@ -50,9 +51,13 @@ def economics(order_id: UUID, on: date | None = None, session: Session = S):
 
 
 @router.get("/reports/orders", dependencies=[HUMAN_READ])
-def orders(on: date | None = None, session: Session = S):
+def orders(on: date | None = None, session: Session = S, with_priority: bool = False):
     # В строке есть имя контрагента: маршрут только для людей, в отличие от утренней сводки агента.
-    return orders_report(session, _today(session) if on is None else on)
+    target = _today(session) if on is None else on
+    rows = orders_report(session, target)
+    if with_priority:
+        add_order_priorities(session, target, rows)
+    return rows
 
 
 @router.get("/reports/morning")

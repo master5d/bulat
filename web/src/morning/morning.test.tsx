@@ -271,6 +271,33 @@ test("orders block shows active orders", async () => {
   expect(within(none).queryByRole("table")).toBeNull();
 });
 
+test("morning requests priority and explains each zone in words on the right order", async () => {
+  const cases = [
+    ["red", "Красная зона", "Срок просрочен"],
+    ["yellow", "Жёлтая зона", "По маршруту осталось 6 ч из 8 ч"],
+    ["green", "Зелёная зона", "По маршруту осталось 1 ч из 8 ч"],
+    ["none", "Без оценки", "Срок не задан"],
+  ] as const;
+  const orders = cases.map(([zone, , reason], index) => ({
+    ...reportsOrders[0],
+    status: "active",
+    id: String(index),
+    number: `00-0${index}`,
+    priority: { zone, reason, section: index === 1 ? "Сборка" : null },
+  }));
+  renderMorning({ "GET /reports/orders": { status: 200, body: orders } });
+  const block = await screen.findByRole("region", { name: t("morning.orders.title") });
+  await within(block).findByRole("table");
+  expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes("/reports/orders?with_priority=true"))).toBe(true);
+  for (const [index, [, label, reason]] of cases.entries()) {
+    const link = within(block).getByRole("link", { name: `00-0${index}` });
+    const row = within(link.closest("tr") as HTMLElement);
+    expect(row.getByText(label)).toBeTruthy();
+    expect(row.getByText(reason)).toBeTruthy();
+    if (index === 1) expect(row.getByText("Календарь участка «Сборка»")).toBeTruthy();
+  }
+});
+
 test("heatmap retry rereads after a broken value", async () => {
   // React reports the error its boundary caught on the console; the test reads the screen.
   const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);

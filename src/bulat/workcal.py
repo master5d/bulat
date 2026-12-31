@@ -27,6 +27,18 @@ def is_working_day(cal: WorkCalendar, day: date) -> bool:
     return day.weekday() in cal.workdays and day not in cal.holidays
 
 
+def working_hours(cal: WorkCalendar, start: date, end: date, shift_hours: Decimal) -> Decimal:
+    """Часы одной смены в каждый рабочий день, включая обе границы."""
+    if end < start:
+        return Decimal(0)
+    # Срок может быть далёким. Считаем полные недели без списка всех дат до него.
+    weeks, tail = divmod((end - start).days + 1, 7)
+    days = weeks * len(cal.workdays)
+    days += sum((start.weekday() + offset) % 7 in cal.workdays for offset in range(tail))
+    days -= sum(start <= day <= end and day.weekday() in cal.workdays for day in cal.holidays)
+    return days * shift_hours
+
+
 def working_days(cal: WorkCalendar, start: date, end: date) -> list[date]:
     if start > end:
         return []

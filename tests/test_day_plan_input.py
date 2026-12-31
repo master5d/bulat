@@ -3,10 +3,11 @@ from decimal import Decimal
 from uuid import uuid4
 
 from bulat.db.models import Decision
+from bulat.dispatcher.dayplan import allocate
 from bulat.domain import EntrySource, PayScheme, TaskStatus, UserRole
 from bulat.journal import acting
 from bulat.services import day_plan
-from bulat.services.orders import OrderSectionInput, replace_order_sections
+from bulat.services.orders import OrderSectionInput, replace_order_sections, set_order_meta
 from bulat.services.settings import add_holiday
 from bulat.services.time_entries import TimeEntryInput, submit_time_entry
 from factories import SYS, make_coefficients, make_order, make_section, make_task, make_worker, make_worker_token
@@ -21,6 +22,58 @@ def plan(session, section, order, hours="10"):
 
 def section_of(data, section):
     return next(x for x in data["sections"] if x["section_id"] == str(section.id))
+
+
+def test_route_and_calendar_in_plan_and_morning(session, client):
+    make_coefficients(session)
+    first = make_section(session, shift_hours=Decimal("6"), workdays={0, 2, 3, 4})
+    other = make_section(session, "Покраска", position=2, workdays={0, 1})
+    worker = make_worker(session, first, PayScheme.HOURLY, Decimal("400"))
+    order = make_order(session, active=True)
+    set_order_meta(session, SYS, order.id, ready_by=date(2026, 11, 17))
+    replace_order_sections(session, SYS, order.id, [
+        OrderSectionInput(first.id, 1, Decimal("5")), OrderSectionInput(other.id, 2, Decimal("7")),
+    ])
+    make_task(session, worker, first, order=order, task_date=DAY, norm_hours=Decimal("2"))
+    make_task(session, worker, first, order=order, task_date=DAY, norm_hours=Decimal("1"),
+              status=TaskStatus.ACCEPTED)
+    submit_time_entry(session, SYS, TimeEntryInput(uuid4(), worker.id, order.id, first.id, EntrySource.TABLET,
+                                                  work_date=date(2026, 11, 10), hours=Decimal("1")))
+    session.commit()
+    before = client.get(URL, params={"date": DAY.isoformat()}).json()
+    assert section_of(before, first)["positions"][0]["working_hours"] == "18.00"
+    add_holiday(session, SYS, day=date(2026, 11, 13), name="Праздник")
+    session.commit()
+    data = client.get(URL, params={"date": DAY.isoformat()}).json()
+    assert data["fingerprint"] != before["fingerprint"]
+    assert data["fingerprint"] == day_plan.fingerprint(data)
+    assert len(data["sections"]) == 1
+    pos, = section_of(data, first)["positions"]
+    assert pos["remaining_hours"] == "1.00"
+    assert pos["route_remaining_hours"] == "8.00"
+    assert pos["working_hours"] == "12.00"
+    row, = client.get("/api/v1/reports/orders", params={"on": DAY.isoformat(), "with_priority": True}).json()
+    assert row["priority"] == {"zone": "yellow", "section": first.name,
+                               "reason": "До 2026-11-17 по календарю 12 ч, по маршруту осталось 8 ч (66,67 %)"}
+    item, = allocate(section_of(data, first), DAY)
+    assert item["norm_hours"] == Decimal("1.00")
+    assert item["rationale"] == "Жёлтая зона. До 2026-11-17 по календарю 12 ч, по маршруту осталось 8 ч (66,67 %)"
+
+
+def test_morning_distinguishes_no_route_and_finished_route(session, client):
+    from bulat.services.orders import complete_order_section
+
+    make_coefficients(session)
+    make_order(session, "00-01", active=True)
+    order = make_order(session, "00-02", active=True)
+    section = make_section(session)
+    plan(session, section, order)
+    complete_order_section(session, SYS, order.id, section.id, completed_at=datetime(2026, 11, 11, tzinfo=timezone.utc))
+    session.commit()
+    rows = client.get("/api/v1/reports/orders", params={"on": DAY.isoformat(), "with_priority": True}).json()
+    assert [row["priority"]["zone"] for row in rows] == ["none", "green"]
+    assert "не задана" in rows[0]["priority"]["reason"]
+    assert "0 ч" in rows[1]["priority"]["reason"]
 
 
 def test_input_remaining_hours(session):

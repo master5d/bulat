@@ -4,6 +4,7 @@ from datetime import date
 from decimal import Decimal as D
 
 from bulat.dispatcher import dayplan
+from bulat.dispatcher.priority import priority
 from bulat.dispatcher.runner import DispatcherContext
 from bulat.llm import ModelAnswerInvalid, ModelUnavailable
 
@@ -51,6 +52,70 @@ def _section():
 def _data(sections=None, pending=None):
     return {"date": "2026-12-09", "fingerprint": "abc", "pending_fingerprint": pending,
             "sections": [_section()] if sections is None else sections}
+
+
+def test_proposal_prioritizes_route_but_assigns_only_section_hours():
+    section = _section()
+    section["positions"] = [
+        {"order_id": "short", "ready_by": "2026-12-10", "position": 1, "remaining_hours": "4",
+         "route_remaining_hours": "4", "working_hours": "16"},
+        {"order_id": "long", "ready_by": "2026-12-10", "position": 2, "remaining_hours": "1.5",
+         "route_remaining_hours": "12", "working_hours": "16"},
+    ]
+    api = _Api(_data([section]))
+    dayplan.run(_ctx(api))
+    first, second = api.calls[1][3]["payload"]["items"]
+    assert [first["order_id"], second["order_id"]] == ["long", "short"]
+    assert first["norm_hours"] == "1.50"
+    assert first["rationale"] == "Жёлтая зона. До 2026-12-10 по календарю 16 ч, по маршруту осталось 12 ч (75 %)"
+    assert "При равной доле решает позиция" in api.calls[1][3]["reason"]
+    assert "Зелёная зона" in second["rationale"] and "25 %" in second["rationale"]
+
+
+def test_share_precedes_deadline_and_ties_use_position():
+    section = _section()
+    section["positions"] = [
+        {"order_id": "early", "ready_by": "2026-12-09", "position": 3, "remaining_hours": "2", "working_hours": "8"},
+        {"order_id": "later", "ready_by": "2026-12-10", "position": 2, "remaining_hours": "4", "working_hours": "16"},
+        {"order_id": "urgent", "ready_by": "2026-12-11", "position": 4, "remaining_hours": "3",
+         "route_remaining_hours": "12", "working_hours": "24"},
+        {"order_id": "open", "ready_by": None, "position": 1, "remaining_hours": "1"},
+    ]
+    items = dayplan.allocate(section, date(2026, 12, 9))
+    # На первом работнике после двух заданий остаётся час, поэтому «early» делится на двоих.
+    assert [i["order_id"] for i in items] == ["urgent", "later", "early", "early", "open"]
+    assert [(i["worker_id"], i["norm_hours"]) for i in items] == [
+        ("w1", 3), ("w1", 4), ("w1", 1), ("w2", 1), ("w2", 1),
+    ]
+    assert items[2]["rationale"] == items[3]["rationale"]
+    assert "Жёлтая зона" in items[0]["rationale"]
+    assert "Срок не задан" in items[-1]["rationale"]
+
+
+def test_overdue_first_and_shortage_keeps_zone_and_reason():
+    section = _section()
+    section["workers"] = [{"worker_id": "w", "free_hours": "1", "free_slots": 1}]
+    section["positions"] = [
+        {"order_id": "today", "ready_by": "2026-12-09", "position": 1, "remaining_hours": "8", "working_hours": "8"},
+        {"order_id": "late", "ready_by": "2026-12-08", "position": 2, "remaining_hours": "2", "working_hours": "0"},
+    ]
+    late, today = dayplan.allocate(section, date(2026, 12, 9))
+    assert late["order_id"] == "late" and late["norm_hours"] == 1
+    assert "Красная зона" in late["rationale"] and "просрочен" in late["rationale"]
+    assert "не хватило часов участка: 1 ч" in late["rationale"]
+    assert today["worker_id"] is None and "Красная зона" in today["rationale"] and "100 %" in today["rationale"]
+
+
+def test_zero_no_norm_no_shift_and_no_deadline_are_distinct():
+    day = date(2026, 12, 9)
+    assert priority(D(0), D(0), day, day).zone == "green"
+    assert priority(None, D(8), day, day).zone == "none"
+    assert priority(D(1), None, None, day).zone == "none"
+    blocked = priority(D(1), D(0), day, day)
+    assert blocked.zone == "red" and "нет рабочих часов" in blocked.reason
+    section = _section()
+    section["positions"] = [{"position": 1, "remaining_hours": None}, {"position": 2, "remaining_hours": "0"}]
+    assert dayplan.allocate(section, day) == []
 
 
 def test_allocate_orders_by_deadline_and_respects_hours_and_slots():

@@ -5,9 +5,11 @@
 """
 
 import json
+from datetime import date
 from decimal import ROUND_DOWN, Decimal
 
 from bulat.dispatcher.outcomes import StepResult
+from bulat.dispatcher.priority import format_number as _hours, priority
 from bulat.dispatcher.prompts import DAYPLAN_TEXT_PROMPT
 from bulat.dispatcher.runner import DispatcherContext, act, read, report_error
 from bulat.llm import ModelAnswerInvalid, ModelUnavailable
@@ -18,27 +20,29 @@ TEXT_LIMIT = 300
 RATIONALE_LIMIT = 300
 MAX_ITEMS = 200
 _QUARTER = Decimal("0.25")
-_FAR = "9999-12-31"
 
 
 def _floor_quarter(value: Decimal) -> Decimal:
     return (value / _QUARTER).to_integral_value(rounding=ROUND_DOWN) * _QUARTER
 
 
-def _hours(value: Decimal) -> str:
-    text = format(value.quantize(Decimal("0.01")), "f").rstrip("0").rstrip(".")
-    return text.replace(".", ",")
-
-
-def allocate(section_input: dict) -> list[dict]:
-    """Позиции участка → задания без текста. Порядок: `ready_by` (null последним), затем `position`."""
+def allocate(section_input: dict, target: date = date.min) -> list[dict]:
+    """Очередь по доле занятого времени маршрута, задания только на остаток своего участка."""
     workers = [{"id": str(w["worker_id"]), "hours": Decimal(str(w["free_hours"])),
                 "slots": min(int(w["free_slots"]), MAX_SLOTS)} for w in section_input["workers"]]
-    positions = sorted(section_input["positions"],
-                       key=lambda p: (p.get("ready_by") or _FAR, p["position"], str(p.get("order_id"))))
+    positions = []
+    for pos in section_input["positions"]:
+        remaining = Decimal(str(pos.get("remaining_hours") or 0))
+        route = Decimal(str(pos.get("route_remaining_hours", remaining) or 0))
+        if remaining < _QUARTER or route <= 0:
+            continue
+        available = pos.get("working_hours")
+        due = date.fromisoformat(pos["ready_by"]) if pos.get("ready_by") else None
+        urgency = priority(route, Decimal(str(available)) if available is not None else None, due, target)
+        key = (urgency.rank, pos["position"], str(pos.get("order_id")))
+        positions.append((key, pos, remaining, urgency.rationale))
     items: list[dict] = []
-    for pos in positions:
-        remaining = Decimal(str(pos["remaining_hours"]))
+    for _, pos, remaining, rationale in sorted(positions, key=lambda row: row[0]):
         first = len(items)
         for worker in workers:
             if remaining < _QUARTER:
@@ -48,7 +52,7 @@ def allocate(section_input: dict) -> list[dict]:
             norm = _floor_quarter(min(remaining, worker["hours"]))
             items.append({"worker_id": worker["id"], "section_id": str(section_input["section_id"]),
                           "order_id": pos.get("order_id"), "norm_hours": norm,
-                          "rationale": f"срок {pos.get('ready_by') or 'не задан'}, остаток {pos['remaining_hours']} ч",
+                          "rationale": rationale,
                           "order_title": pos.get("order_title"), "parts": pos.get("parts", [])})
             worker["hours"] -= norm
             worker["slots"] -= 1
@@ -62,7 +66,7 @@ def allocate(section_input: dict) -> list[dict]:
                 # Свободных часов нет совсем: позиция без задания, причина — у ближайшего соседа не записывается.
                 items.append({"worker_id": None, "section_id": str(section_input["section_id"]),
                               "order_id": pos.get("order_id"), "norm_hours": Decimal("0"),
-                              "rationale": f"срок {pos.get('ready_by') or 'не задан'}; {note}",
+                              "rationale": f"{rationale}; {note}",
                               "shortage": remaining, "order_title": pos.get("order_title"), "parts": pos.get("parts", [])})
         for item in items[first:]:
             item["rationale"] = item["rationale"][:RATIONALE_LIMIT]
@@ -81,7 +85,8 @@ def _reason(date_text: str, planned: list[tuple[dict, str]], shortages: dict[str
     text = "; ".join(parts)
     if lacks:
         text += "; не хватило часов: " + ", ".join(lacks)
-    return f"план дня {date_text}. {text}"[:500]
+    rule = "Сначала просроченные заказы, затем по убыванию доли занятых часов до срока. При равной доле решает позиция."
+    return f"план дня {date_text}. {text}. {rule}"[:500]
 
 
 def _template(position: dict, section_name: str) -> str:
@@ -130,8 +135,9 @@ def run(ctx: DispatcherContext) -> StepResult:
         return result
     planned = []
     shortages: dict[str, Decimal] = {}
+    target = date.fromisoformat(data["date"])
     for section in data["sections"]:
-        for item in allocate(section):
+        for item in allocate(section, target):
             if item.get("shortage"):
                 shortages[section["name"]] = shortages.get(section["name"], Decimal(0)) + item["shortage"]
             if item["worker_id"] is not None:

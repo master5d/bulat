@@ -5,7 +5,7 @@ import type { ApiError } from "../api/client";
 import { type ApiState, useApi } from "../api/use-api";
 import { useAuth } from "../auth/auth-context";
 import { BlockFrame } from "../components/block";
-import { StatusBadge } from "../components/status-badge";
+import { StatusBadge, type StatusTone } from "../components/status-badge";
 import { Table } from "../components/table";
 import { useShopDate } from "../app/shop-date";
 import { DecisionActions } from "../decisions/decision-actions";
@@ -63,7 +63,13 @@ function QueueBlock({ morning }: { morning: ApiState<Morning> }) {
   );
 }
 
-function isActive(row: OrderRow): boolean {
+const PRIORITY_TONES = { green: "good", yellow: "warning", red: "critical", none: "neutral" } as const satisfies Record<string, StatusTone>;
+
+type MorningOrder = OrderRow & {
+  priority?: { zone: keyof typeof PRIORITY_TONES; reason: string; section: string | null };
+};
+
+function isActive(row: MorningOrder): boolean {
   return row.status === "active";
 }
 
@@ -109,7 +115,7 @@ function OrderMargin({ row }: { row: OrderRow }) {
 // Active orders with the margin by the estimate against the forecast and the mini track of the sections. The block
 // reads /reports/orders by itself, so its failure stays in it.
 function OrdersSlot() {
-  const orders = useApi<OrderRow[]>("/reports/orders", { refresh: true });
+  const orders = useApi<MorningOrder[]>("/reports/orders?with_priority=true", { refresh: true });
   return (
     <MorningBlock
       title={t("morning.orders.title")}
@@ -130,12 +136,25 @@ function OrdersSlot() {
               ]}
               rows={active.slice(0, ORDERS_SIZE).map((row) => ({
                 order: (
-                  <span className="inline-flex flex-wrap items-baseline gap-x-2">
-                    <Link to={`/orders/${row.id}`} className="text-primary underline underline-offset-2">
-                      {row.number}
-                    </Link>
-                    <span>{row.title}</span>
-                  </span>
+                  <div className="flex flex-col items-start gap-1">
+                    <span className="inline-flex flex-wrap items-baseline gap-x-2">
+                      <Link to={`/orders/${row.id}`} className="text-primary underline underline-offset-2">
+                        {row.number}
+                      </Link>
+                      <span>{row.title}</span>
+                    </span>
+                    {row.priority && (
+                      <>
+                        <StatusBadge tone={PRIORITY_TONES[row.priority.zone]} label={t(`morning.priority.${row.priority.zone}`)} />
+                        <span className="text-sm">{row.priority.reason}</span>
+                        {row.priority.section && (
+                          <span className="text-sm text-text-secondary">
+                            {t("morning.priority.calendar", { section: row.priority.section })}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
                 ),
                 sections: <SectionTrack sections={row.sections} />,
                 margin: <OrderMargin row={row} />,

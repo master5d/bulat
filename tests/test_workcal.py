@@ -9,6 +9,7 @@ from bulat.workcal import (
     mask_to_workdays,
     month_norm_hours,
     working_days,
+    working_hours,
     workdays_to_mask,
 )
 
@@ -45,3 +46,12 @@ def test_capacity():
 
 def test_empty_range():
     assert working_days(NOV, date(2026, 11, 10), date(2026, 11, 9)) == []
+
+
+def test_hours_include_both_ends_and_skip_holidays_only_on_workdays():
+    cal = WorkCalendar(frozenset({0, 2, 4}), frozenset({date(2026, 11, 4), date(2026, 11, 7)}))
+    start, end = date(2026, 11, 2), date(2026, 11, 9)
+    assert working_hours(cal, start, end, D("7.5")) == D("22.5")
+    assert working_hours(cal, start, start, D("7.5")) == D("7.5")
+    assert working_hours(cal, end, start, D("7.5")) == 0
+    assert working_hours(cal, date.max, date.max, D("8")) == D("8")
